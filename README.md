@@ -1,33 +1,38 @@
-# Home Credit Default Risk | Web demosu
+# CreditLab Demo
 
-Bağımsız, ticari olmayan bu eğitim projesi örnek kredi başvurularının veri analizi sürecini gösterecek. Home Credit ile resmî bağlantısı yoktur. Gerçek kişisel veya finansal bilgi kullanmayın. Kredi hizmeti ve karar mekanizması yoktur.
+[Web sitesini açın](https://fthygt.github.io/home-credit-web/) · [Sunum QR kodu](assets/images/qr.png)
 
-## Görev Paketi 1
+Home Credit Default Risk veri analizi projesinin bağımsız, ticari olmayan eğitim uygulaması. Home Credit ile resmî bağlantısı yoktur. Yalnızca kurgusal değerler kullanın. Kredi hizmeti, başvuru kaydı veya tahmin sunulmaz.
 
-Üç statik HTML5 sayfası ve CSS3 ile sayfa geçişleri denenebilir. Başvuru kaydı kapalıdır. Vanilla JavaScript ve Bootstrap 5 ikinci aşamada eklenecek.
+## Kullanım
 
-## Yerel önizleme
+Başvuruyu başlatın, “Örnek verilerle doldur” seçeneğini kullanın ve üç adımı inceleyin. Önizlemede demo kullanımını onaylayın. Takip numarası yalnızca bu denemeye aittir ve sorgulanamaz.
 
-Windows'ta proje klasöründe PowerShell açın. Python 3 ile aşağıdaki komutları çalıştırın. İlk komut yeni bir `_site` klasörü gerektirir. Tekrar çalıştırmadan önce önceki çıktıyı başka bir ada taşıyın.
+## Yerel geliştirme
+
+HTML5, CSS3, yerel [Bootstrap Grid 5.3.3](assets/css/bootstrap-license.txt) ve Vanilla JavaScript kullanılır. Windows PowerShell'de Python 3 ile aşağıdaki komutları çalıştırın. Önceki _site çıktısı varsa önce yeniden adlandırın. JSON yüklemek için HTTP gerekir.
 
 ```powershell
 py tests/check.py
 py -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-[Önizlemeyi açın](http://127.0.0.1:8000/). Sunucuyu Ctrl+C ile durdurun.
+[Yerel site](http://127.0.0.1:8000/) için Ctrl+C sunucuyu durdurur. Tarayıcı testleri kendi geçici sunucusunu açar. Edge kurulu Windows ortamında çalıştırmak için
 
-## Yayın
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install playwright==1.66.0 Pillow==13.0.0 zxing-cpp==3.2.2
+.venv\Scripts\python tests/browser.py
+```
 
-Pages kaynağı GitHub Actions olarak ayarlanır. `main` dalına gönderim veya bu dalda elle çalıştırma, kontrollerden geçen beş dosyayı [demo adresine](https://fthygt.github.io/home-credit-web/) yayımlar. Yeni dosyalar için hem Git izin listesini hem yayın listesini gözden geçirin.
+Canlı kontrol için son komuta `--live` ekleyin. Ekran görüntüleri screenshots altında yerel kalır.
 
-## Dizinler
+## Yapı ve yayın
 
-- `index.html`, `application.html`, `success.html` sayfa akışını gösterir.
-- `assets/` stil, betik, görsel ve simgeleri barındırır.
-- `config/form-schema.json` boş form tanımını içerir.
-- `backend/apps-script/` gelecekteki sunucu koduna ayrılmıştır.
-- `tests/check.py` kontrolleri çalıştırır. `.github/workflows/deploy-pages.yml` yayını yönetir.
-- `docs/` altında [mimari](docs/architecture.md), [veri sözleşmesi](docs/data-contract.md), [güvenlik](docs/security.md) ve [yol haritası](docs/roadmap.md) bulunur.
+- index.html, application.html ve success.html sayfa akışını oluşturur. assets altında stil, görseller ve betikler yer alır.
+- config/form-schema.json bölümleri yönetir. [Şema rehberi](docs/form-schema-guide.md) ve [tasarım sistemi](docs/design-system.md) değişiklikleri açıklar.
+- tests/check.py yayın listesini, tests/browser.py etkileşimleri denetler. Yeni dosyalarda .gitignore ve yayın listesini birlikte gözden geçirin.
+- .github/workflows/deploy-pages.yml PR üzerinde test yapar. main güncellenince veya main üzerinde elle çalıştırılınca testlerden sonra yalnızca _site GitHub Pages'e gider.
+- backend/apps-script gelecekteki sunucu koduna ayrılmıştır. Sheets, Zapier, Fivetran, BigQuery, dbt, Cloud Run ve Looker Studio bağlantıları plan aşamasındadır.
 
-Apps Script, Sheets, Zapier, Fivetran, BigQuery, dbt, Cloud Run ve Looker Studio bağlantıları plan aşamasındadır.
+[Mimari](docs/architecture.md) · [Veri sözleşmesi](docs/data-contract.md) · [Güvenlik](docs/security.md) · [Yol haritası](docs/roadmap.md)

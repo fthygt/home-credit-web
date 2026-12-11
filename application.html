@@ -3,16 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Başvuru önizlemesi | Eğitim demosu</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Demo başvurusu | CreditLab Demo</title>
+  <link rel="icon" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/form.js"></script>
 </head>
 <body>
-  <main>
-    <strong>Eğitim demosu · Altyapı testi</strong>
-    <h1>Başvuru önizlemesi</h1>
-    <p>Form henüz kullanıma açık değil. Bu sayfada bilgi giremez veya başvuru gönderemezsiniz.</p>
-    <p>Bu proje Home Credit’in resmî sitesi değildir. Gerçek kredi hizmeti sunmaz, kredi kararı vermez ve başvuru verisi toplamaz.</p>
-    <a href="success.html">Sonuç ekranı örneğini incele</a>
-  </main>
+<header><div class="container bar">
+<a class="brand" href="index.html"><img src="assets/icons/logo.svg" width="39" height="39" alt="">CreditLab <span>Demo</span></a>
+<strong class="tag">Eğitim demosu</strong>
+</div></header>
+<main><div class="shell"><div class="toolbar"><a href="index.html">← Ana sayfa</a><button id="reset" hidden>Formu temizle</button></div>
+<section class="panel"><div id="status" role="status">Form yükleniyor…</div>
+<form hidden novalidate autocomplete="off">
+<div class="progress"><strong id="count"></strong><button id="sample" type="button">Örnek verilerle doldur</button></div>
+<div id="track"></div><h1 tabindex="-1"></h1>
+<p>Yalnızca kurgusal bilgiler kullanın. * Zorunlu alan</p>
+<div id="fields"></div><div class="actions"><button type="button" class="btn light" id="back">Geri</button><button class="btn" id="next">Devam et →</button></div>
+</form></section></div><noscript>Demo için JavaScript’i etkinleştirin.</noscript></main>
+<footer><div class="container">CreditLab Demo · Bağımsız eğitim projesi. Gerçek kişisel veya finansal bilgi girmeyin. Başvuru verileri kaydedilmez.</div></footer>
 </body>
 </html>

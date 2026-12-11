@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 450">
+<defs>
+<linearGradient id="card" x2="1" y2="1"><stop stop-color="#158c91"/><stop offset=".62" stop-color="#103e59"/><stop offset="1" stop-color="#0c243f"/></linearGradient>
+<linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#cfefeb"/><stop offset="1" stop-color="#e1f6f5"/></linearGradient>
+<filter id="shadow" x="-50%" y="-60%" width="200%" height="240%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#123958" flood-opacity=".17"/></filter>
+<clipPath id="cut"><rect width="344" height="212" rx="22"/></clipPath>
+</defs>
+<circle cx="292" cy="224" r="189" fill="url(#mint)"/>
+<ellipse cx="290" cy="224" rx="245" ry="142" transform="rotate(-29 290 224)" stroke="#8acfc9" fill="none" stroke-dasharray="4 6"/>
+<g fill="#55bfb7"><circle cx="112" cy="119" r="6"/><circle cx="497" cy="231" r="5"/><path d="M405 24l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM138 364l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+<g transform="translate(87 142) rotate(-12)" filter="url(#shadow)">
+<rect width="344" height="212" rx="22" fill="url(#card)"/>
+<g clip-path="url(#cut)" stroke="#78eee0" fill="none" opacity=".37"><path d="M60 230Q190 170 390 190"/><path d="M66 230Q194 164 390 183"/><path d="M72 230Q198 158 390 176"/><path d="M78 230Q202 152 390 169"/><path d="M84 230Q206 146 390 162"/><path d="M90 230Q210 140 390 155"/><path d="M96 230Q214 134 390 148"/><path d="M102 230Q218 128 390 141"/><path d="M108 230Q222 122 390 134"/><path d="M114 230Q226 116 390 127"/><path d="M120 230Q230 110 390 120"/><path d="M126 230Q234 104 390 113"/><path d="M132 230Q238 98 390 106"/><path d="M138 230Q242 92 390 99"/><path d="M144 230Q246 86 390 92"/><path d="M150 230Q250 80 390 85"/><path d="M156 230Q254 74 390 78"/><path d="M162 230Q258 68 390 71"/><path d="M168 230Q262 62 390 64"/><path d="M174 230Q266 56 390 57"/><path d="M180 230Q270 50 390 50"/><path d="M186 230Q274 44 390 43"/><path d="M192 230Q278 38 390 36"/><path d="M198 230Q282 32 390 29"/><path d="M204 230Q286 26 390 22"/><path d="M210 230Q290 20 390 15"/><path d="M216 230Q294 14 390 8"/><path d="M222 230Q298 8 390 1"/><path d="M228 230Q302 2 390 -6"/><path d="M234 230Q306 -4 390 -13"/><path d="M240 230Q310 -10 390 -20"/><path d="M246 230Q314 -16 390 -27"/></g>
+<text x="28" y="45" fill="white" font-family="Arial" font-weight="bold" font-size="21">CreditLab</text>
+<rect x="28" y="72" width="49" height="37" rx="7" fill="#f6db9d"/><path d="M28 84h15v13H28m49 0H62V84h15M43 84l-6-12m6 25-6 12m25-25 6-12m-6 25 6 12" stroke="#b69357" fill="none"/>
+<g stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M90 86q3 5 0 10"/><path d="M96 82q6 9 0 18"/><path d="M102 78q9 13 0 26"/><path d="M108 74q12 17 0 34"/></g>
+<g fill="white"><circle cx="32" cy="143" r="3.6"/><circle cx="45" cy="143" r="3.6"/><circle cx="58" cy="143" r="3.6"/><circle cx="71" cy="143" r="3.6"/><circle cx="101" cy="143" r="3.6"/><circle cx="114" cy="143" r="3.6"/><circle cx="127" cy="143" r="3.6"/><circle cx="140" cy="143" r="3.6"/><circle cx="170" cy="143" r="3.6"/><circle cx="183" cy="143" r="3.6"/><circle cx="196" cy="143" r="3.6"/><circle cx="209" cy="143" r="3.6"/><circle cx="239" cy="143" r="3.6"/><circle cx="252" cy="143" r="3.6"/><circle cx="265" cy="143" r="3.6"/><circle cx="278" cy="143" r="3.6"/></g>
+<text x="28" y="186" fill="#dcf6fa" font-family="Arial" letter-spacing="3" font-size="13">DEMO</text></g>
+<g filter="url(#shadow)" transform="translate(49 245)"><rect width="139" height="107" rx="17" fill="white"/>
+<g fill="#a3e1db"><rect x="20" y="64" width="14" height="22" rx="4" /><rect x="41" y="50" width="14" height="36" rx="4" /><rect x="62" y="57" width="14" height="29" rx="4" /><rect x="83" y="34" width="14" height="52" rx="4" fill="#087e83"/><rect x="104" y="20" width="14" height="66" rx="4" fill="#087e83"/></g>
+<path d="M22 49l24-18 19 6 24-21m-12 0h12v12" stroke="#123655" stroke-width="3" fill="none" stroke-linejoin="round"/></g>
+<g transform="translate(360 229) rotate(9)" filter="url(#shadow)"><rect width="126" height="149" rx="16" fill="white"/>
+<rect x="33" y="-6" width="60" height="19" rx="7" fill="#173f59"/>
+<path d="M22 36h47M22 55h81M22 75h70M22 95h49M22 115h33" stroke="#d8e5ed" stroke-width="8" stroke-linecap="round"/></g>
+<circle cx="449" cy="355" r="38" fill="#08877f" stroke="white" stroke-width="5"/><path d="M433 355l11 11 21-23" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg>

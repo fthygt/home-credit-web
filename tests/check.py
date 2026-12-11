@@ -1,11 +1,15 @@
-"""Validate the demo and prepare an isolated Pages directory."""
+"""Validate static references and stage only public demo files."""
 import json
 import shutil
 from html.parser import HTMLParser
 from pathlib import Path
 
 pages = {"index.html", "application.html", "success.html"}
-files = pages | {"assets/css/site.css", "config/form-schema.json"}
+files = pages | {
+    "assets/css/site.css", "assets/css/bootstrap-grid.min.css",
+    "assets/icons/logo.svg", "assets/images/hero.svg", "assets/images/qr.png",
+    "assets/js/site.js", "assets/js/form.js", "config/form-schema.json",
+}
 
 
 class Page(HTMLParser):
@@ -14,11 +18,12 @@ class Page(HTMLParser):
         self.links = []
 
     def handle_starttag(self, tag, attrs):
-        assert tag in {"html", "head", "meta", "title", "link", "body",
-                       "main", "strong", "h1", "p", "a"}, tag
+        assert tag not in {"iframe", "object", "embed", "base"}
+        if tag == "script":
+            assert "src" in dict(attrs)
         for key, value in attrs:
             assert not key.startswith("on")
-            if key == "href":
+            if key in {"href", "src"} and not value.startswith("#"):
                 assert value in files and Path(value).is_file(), value
                 self.links.append(value)
 
@@ -37,7 +42,7 @@ assert metadata["application_id"] is metadata["submitted_at"] is None
 assert metadata["source"] == "web"
 for key in ("form_schema_version", "data_contract_version"):
     assert schema[key] == metadata[key]
-assert schema["sections"] == schema["feature_mappings"] == []
+assert schema["sections"] and isinstance(schema["feature_mappings"], list)
 print("PASS: HTML links and demo schema")
 
 output = Path("_site")
@@ -49,4 +54,4 @@ for name in sorted(files):
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
 assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == files
-print("PASS: 5 public files")
+print("PASS:", len(files), "public files")
