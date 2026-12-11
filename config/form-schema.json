@@ -1,0 +1,16 @@
+{
+  "form_schema_version": "0.1.0",
+  "data_contract_version": "0.1.0",
+  "default_locale": "tr",
+  "locales": ["tr"],
+  "metadata_example": {
+    "application_id": null,
+    "submitted_at": null,
+    "form_schema_version": "0.1.0",
+    "data_contract_version": "0.1.0",
+    "source": "web",
+    "is_demo": true
+  },
+  "sections": [],
+  "feature_mappings": []
+}

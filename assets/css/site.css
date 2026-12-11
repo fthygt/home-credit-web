@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+  color: #183249;
+  background: #f5f8fa;
+}
+main { max-width: 36rem; margin: 10vh auto; padding: 1.25rem; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; }
+strong, a { color: #00625b; }
+a { display: inline-block; padding: .75rem 0; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
