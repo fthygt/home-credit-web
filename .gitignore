@@ -27,3 +27,13 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/deploy-pages.yml
+!/assets/css/bootstrap-grid.min.css
+!/assets/css/bootstrap-license.txt
+!/assets/icons/logo.svg
+!/assets/images/hero.svg
+!/assets/images/qr.png
+!/assets/js/form.js
+!/assets/js/site.js
+!/tests/browser.py
+!/docs/design-system.md
+!/docs/form-schema-guide.md

@@ -1,16 +1,132 @@
 {
-  "form_schema_version": "0.1.0",
+  "form_schema_version": "0.2.0",
   "data_contract_version": "0.1.0",
   "default_locale": "tr",
-  "locales": ["tr"],
+  "locales": [
+    "tr"
+  ],
   "metadata_example": {
     "application_id": null,
     "submitted_at": null,
-    "form_schema_version": "0.1.0",
+    "form_schema_version": "0.2.0",
     "data_contract_version": "0.1.0",
     "source": "web",
     "is_demo": true
   },
-  "sections": [],
+  "sections": [
+    {
+      "title": "Kredi bilgileri",
+      "fields": [
+        {
+          "id": "name_contract_type",
+          "label": "Kredi türü",
+          "type": "radio",
+          "required": true,
+          "sample": "goods",
+          "options": {
+            "cash": "Nakit",
+            "goods": "Ürün finansmanı"
+          }
+        },
+        {
+          "id": "amt_credit",
+          "label": "Kredi tutarı (demo birimi)",
+          "type": "integer",
+          "required": true,
+          "sample": 25000,
+          "min": 1,
+          "max": 1000000,
+          "step": 1,
+          "placeholder": "Ör. 25000",
+          "description": "1 ile 1.000.000 arasında bir tam sayı girin."
+        },
+        {
+          "id": "amt_goods_price",
+          "label": "Ürün fiyatı (demo birimi)",
+          "type": "integer",
+          "required": false,
+          "sample": 30000,
+          "min": 1,
+          "max": 1000000,
+          "step": 1,
+          "placeholder": "Ör. 25000",
+          "visible_when": {
+            "field": "name_contract_type",
+            "equals": "goods"
+          },
+          "required_when": {
+            "field": "name_contract_type",
+            "equals": "goods"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Örnek finansal profil",
+      "fields": [
+        {
+          "id": "name_income_type",
+          "label": "Gelir türü",
+          "type": "select",
+          "required": true,
+          "sample": "salary",
+          "options": {
+            "salary": "Maaş",
+            "independent": "Serbest çalışma",
+            "pension": "Emekli aylığı"
+          }
+        },
+        {
+          "id": "amt_income_total",
+          "label": "Yıllık gelir (demo birimi)",
+          "type": "decimal",
+          "required": true,
+          "sample": 180000,
+          "min": 1,
+          "max": 10000000,
+          "step": 0.01,
+          "placeholder": "Ör. 25000"
+        }
+      ]
+    },
+    {
+      "title": "Ek bilgiler",
+      "fields": [
+        {
+          "id": "cnt_fam_members",
+          "label": "Hanedeki kişi sayısı",
+          "type": "integer",
+          "required": true,
+          "sample": 3,
+          "min": 1,
+          "max": 20
+        },
+        {
+          "id": "cnt_children",
+          "label": "Çocuk sayısı",
+          "type": "integer",
+          "required": true,
+          "sample": 1,
+          "min": 0,
+          "max": 19,
+          "default": 0
+        },
+        {
+          "id": "flag_own_car",
+          "label": "Araç sahibi",
+          "type": "boolean",
+          "required": false,
+          "sample": true
+        },
+        {
+          "id": "flag_own_realty",
+          "label": "Konut sahibi",
+          "type": "boolean",
+          "required": false,
+          "sample": false
+        }
+      ]
+    }
+  ],
   "feature_mappings": []
 }

@@ -3,16 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kredi başvurusu simülasyonu | Eğitim demosu</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Kredi başvurusu simülasyonu | CreditLab Demo</title>
+  <link rel="icon" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
 </head>
 <body>
-  <main>
-    <strong>Eğitim demosu · Altyapı testi</strong>
-    <h1>Kredi başvurusu simülasyonu</h1>
-    <p>Bu bağımsız eğitim projesi, kredi başvurusundan veri analizine uzanan süreci göstermek için hazırlanıyor.</p>
-    <p>Bu proje Home Credit’in resmî sitesi değildir. Gerçek kredi hizmeti sunmaz, kredi kararı vermez ve başvuru verisi toplamaz.</p>
-    <a href="application.html">Başvuru sayfasını incele</a>
-  </main>
+<header><div class="container bar">
+<a class="brand" href="index.html"><img src="assets/icons/logo.svg" width="39" height="39" alt="">CreditLab <span>Demo</span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="nav"><a href="#steps">Nasıl çalışır?</a><a href="#project">Proje hakkında</a><a href="#faq">Sık sorulan sorular</a></nav>
+<a class="btn" href="application.html">Başvuruya başla <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div></header>
+<main><section class="hero"><div class="container row mx-auto align-items-center">
+<div class="col-lg-6">
+<strong class="tag">Eğitim demosu</strong>
+<h1>Kredi başvurusu<br><em>simülasyonu</em></h1>
+<p>Örnek bir kredi başvurusunu adım adım deneyin. Verilerin analize nasıl hazırlandığını keşfedin.</p>
+<div class="actions"><a class="btn" href="application.html">Başvuruyu başlat <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn light" href="#steps">Nasıl çalışır?</a></div>
+<small><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5z M8 12l3 3 5-6"/></svg> Gerçek kredi başvurusu yapılmaz. Veriler kaydedilmez.</small>
+</div><div class="col-lg-6"><img class="art" src="assets/images/hero.svg" alt=""></div>
+</div></section>
+<section id="steps" class="container block"><h2>Nasıl çalışır?</h2><div class="row g-4">
+<div class="col-md-4"><article><span class="symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M9 2h6v5H9zM9 12h6m-6 4h4"/></svg></span><b>01</b><h3>Örnek profili oluşturun</h3><p>Hazır örneği kullanın veya kurgusal değerlerle formu doldurun.</p></article></div><div class="col-md-4"><article><span class="symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6M7 10l2 2 4-4"/></svg></span><b>02</b><h3>Bilgileri inceleyin</h3><p>Önizlemede tüm yanıtları kontrol edin ve gerekirse düzenleyin.</p></article></div><div class="col-md-4"><article><span class="symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a9 9 0 1 1-6-9M8 11l4 4 9-11"/></svg></span><b>03</b><h3>Demoyu tamamlayın</h3><p>Onay vererek tarayıcınızda bir demo takip numarası oluşturun.</p></article></div>
+</div></section>
+<section id="project"><div class="container block row mx-auto align-items-center"><div class="col-md-7"><strong>Veri analizi projesi</strong><h2>Başvurudan modele</h2><p>Home Credit Default Risk projesinde, başvuru bilgilerinin nasıl doğrulandığını ve makine öğrenmesi için nasıl dönüştürülebileceğini araştırıyoruz. Bu demo yalnızca form adımlarını gösterir. Model çalıştırmaz ve kredi kararı vermez.</p></div><div class="col-md-5 qr" id="mobile"><img width="148" height="148" src="assets/images/qr.png" alt="CreditLab ana sayfası QR kodu"><div><h3>Telefonda açın</h3><p>Kameranızla kodu okutun.</p><a download href="assets/images/qr.png">QR kodu indir</a></div></div></div></section>
+<section class="container block" id="faq"><h2>Sık sorulan sorular</h2>
+<details><summary>Bu gerçek bir kredi başvurusu mu?</summary>Hayır. Bu bağımsız eğitim projesi kredi hizmeti sunmaz ve Home Credit’in resmî sitesi değildir.</details>
+<details><summary>Hangi bilgileri girmeliyim?</summary>Yalnızca kurgusal değerler kullanın. Demo birimi gerçek bir para birimini temsil etmez.</details>
+<details><summary>Yanıtlarım nerede saklanıyor?</summary>Yanıtlar yalnızca açık formun belleğinde tutulur. Sunucuya gönderilmez. Sayfayı yenilediğinizde silinir.</details>
+</section><noscript>Demo için JavaScript’i etkinleştirin.</noscript></main>
+<footer><div class="container">CreditLab Demo · Bağımsız eğitim projesi. Gerçek kişisel veya finansal bilgi girmeyin. Başvuru verileri kaydedilmez.</div></footer>
 </body>
 </html>

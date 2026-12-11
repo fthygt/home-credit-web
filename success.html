@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Örnek sonuç ekranı | Eğitim demosu</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Demo durumu | CreditLab Demo</title>
+  <link rel="icon" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
 </head>
 <body>
-  <main>
-    <strong>Eğitim demosu · Altyapı testi</strong>
-    <h1>Örnek sonuç ekranı</h1>
-    <p>Herhangi bir başvuru alınmadı. Bu ekran yalnızca sayfalar arasındaki geçişi test etmek için hazırlandı.</p>
-    <p>Bu proje Home Credit’in resmî sitesi değildir. Gerçek kredi hizmeti sunmaz, kredi kararı vermez ve başvuru verisi toplamaz.</p>
-    <a href="index.html">Ana sayfaya dön</a>
-  </main>
+<header><div class="container bar">
+<a class="brand" href="index.html"><img src="assets/icons/logo.svg" width="39" height="39" alt="">CreditLab <span>Demo</span></a>
+<strong class="tag">Eğitim demosu</strong>
+</div></header>
+<main><div class="shell"><section class="panel result"><h1>Demo kaydı bulunmuyor</h1><div id="receipt"></div><p>Gerçek kredi başvurusu yapılmadı. Hiçbir başvuru verisi sunucuya kaydedilmedi.</p><div class="actions"><a class="btn" href="application.html">Yeni demo başlat</a><a href="index.html">Ana sayfaya dön</a></div></section></div><noscript>Demo için JavaScript’i etkinleştirin.</noscript></main>
+<footer><div class="container">CreditLab Demo · Bağımsız eğitim projesi. Gerçek kişisel veya finansal bilgi girmeyin. Başvuru verileri kaydedilmez.</div></footer>
 </body>
 </html>

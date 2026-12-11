@@ -1,5 +1,13 @@
 # Taslak veri sözleşmesi
 
+## Geçici demo
+
+Form 0.2.0, sözleşme 0.1.0 kullanır. Tarayıcıda answers nesnesi ile metadata birleştirilir. DEMO- önekli rastgele 12 onaltılık karakter ve cihaz zamanı yalnızca ekran içindir. Takip veya sunucu kaydı yoktur. Gelecekteki yetkili sunucu kimliği ve zamanı aşağıdaki kurallara göre bağımsız üretilir.
+
+name_contract_type için cash ve goods, name_income_type için salary, independent ve pension yalnızca test kodlarıdır. Kaggle kategorileriyle eşleşmeleri doğrulanmadı. amt_credit, amt_goods_price ve yıllık amt_income_total kurgusal demo birimindedir. cnt_children ve cnt_fam_members tam sayı, flag_own_car ve flag_own_realty mantıksal değerdir. Ürün fiyatı yalnızca goods seçiminde gönderim nesnesine girer. Demo sınırları finansal kuralları temsil etmez.
+
+## Gelecekteki sunucu sözleşmesi
+
 config/form-schema.json içindeki metadata_example yalnızca şema örneğidir. null değerler kayıtta kabul edilmez. Sunucu aşağıdaki değerleri üretir veya yetkili yapılandırmadan doğrular.
 
 | Alan | Tip ve anlam |
