@@ -1,8 +1,10 @@
 # CreditLab Demo
 
+**[Kısa yönetim rehberi](docs/operations-guide.md)** · [Yayın](docs/deployment-guide.md) · [Sürümler](docs/release-management.md) · [Sunum](docs/presentation-mode.md) · [Geri dönüş](docs/rollback-guide.md)
+
 [Web sitesini açın](https://fthygt.github.io/home-credit-web/) · [Sunum QR kodu](assets/images/qr.png)
 
-Home Credit Default Risk veri analizi projesinin bağımsız, ticari olmayan eğitim uygulaması. Home Credit ile resmî bağlantısı yoktur. Yalnızca kurgusal değerler kullanın. Kredi hizmeti, başvuru kaydı veya tahmin sunulmaz.
+Home Credit Default Risk veri analizi projesinin bağımsız, ticari olmayan eğitim uygulaması. Home Credit ile resmî bağlantısı yoktur. Yalnızca kurgusal değerler kullanın. Demo yanıtları kaydetmez. Kontrollü canlı sunum özel tabloya sentetik kayıt ekleyebilir. Kredi hizmeti veya tahmin sunulmaz.
 
 ## Kullanım
 

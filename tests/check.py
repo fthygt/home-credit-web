@@ -1,8 +1,10 @@
 """Validate static references and stage only public demo files."""
 import json
+import os
 import shutil
 from html.parser import HTMLParser
 from pathlib import Path
+from release import render
 
 pages = {"index.html", "application.html", "success.html"}
 files = pages | {
@@ -54,4 +56,5 @@ for name in sorted(files):
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
 assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == files
+render(output, environment="test" if os.getenv("CI") else "local")
 print("PASS:", len(files), "public files")

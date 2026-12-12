@@ -68,7 +68,7 @@ function testPrivateWrite() {
     fields_().forEach(f => {
       if (!f.visible_when || answers[f.visible_when.field] === f.visible_when.equals) answers[f.id] = f.sample ?? f.default;
     });
-    const body = {form_schema_version:s.form_schema_version,data_contract_version:s.data_contract_version,
+    const body = {...release_(),form_schema_version:s.form_schema_version,data_contract_version:s.data_contract_version,
       is_demo:true,idempotency_key:Utilities.getUuid(),answers};
     const request = parse_({postData:{type:"text/plain",contents:JSON.stringify(body)}});
     const a = save_(request);

@@ -7,6 +7,14 @@
 !/success.html
 !/config/
 !/config/form-schema.json
+!/config/release.json
+!/tests/release.py
+!/tests/modes.py
+!/docs/deployment-guide.md
+!/docs/release-management.md
+!/docs/presentation-mode.md
+!/docs/rollback-guide.md
+!/docs/operations-guide.md
 !/assets/
 !/assets/css/
 !/assets/css/site.css

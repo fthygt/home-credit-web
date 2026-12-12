@@ -4,7 +4,9 @@ Demo yanıtları bellektedir. sessionStorage yalnızca rastgele demo numarası v
 
 Varsayılan demo form yanıtlarını göndermez. Başvuru sayfasının connect-src izni aynı kaynak ve iki Google Apps Script alanıyla sınırlıdır. Şema ve kullanıcı metni DOM metin düğümleriyle gösterilir. Üçüncü taraf izleme betiği yoktur. Statik barındırma istekleri GitHub altyapısına gider.
 
-URL ve CORS kimlik doğrulaması sağlamaz. doPost güvenilir istemci IP bilgisi vermez. IP başına bot engeli yoktur. 8 KiB istek sınırı, şema izin listesi, özel dosya kontrolü, 10 dakikalık pencere ve proje genelinde UTC dakikada 15, günde 150 geçerli deneme sınırı vardır. Tekrarlar da sayılır. Hatalı istekler bile çalıştırma ve özellik okuma kotası tüketebilir. Saldırıda dağıtımı arşivleyin. Kapatma yeni istekleri durdurur, başlamış yazma tamamlanabilir.
+URL ve CORS kimlik doğrulaması sağlamaz. doPost güvenilir istemci IP bilgisi vermez. IP başına bot engeli yoktur. 8 KiB istek sınırı, şema izin listesi, özel dosya kontrolü, onaylı süre ve kayıt tavanı ile proje genelinde UTC dakikada 15, günde 150 geçerli deneme sınırı vardır. Tekrarlar da deneme sayılır. Hatalı istekler bile çalıştırma ve özellik okuma kotası tüketebilir. Saldırıda dağıtımı arşivleyin. Kapatma yeni istekleri durdurur, başlamış yazma tamamlanabilir.
+
+[Sheets API](https://developers.google.com/workspace/sheets/api/limits) okuma ve yazma için ayrı ayrı dakikada proje başına 300, kullanıcı ve proje başına 60 istek sınırı bildirir. Bir başvuru birden fazla API çağrısı kullanır. Paylaşılan hesap trafiği ve kilit beklemeleri kullanılabilir kapasiteyi düşürür.
 
 Bu sınırlar uygulama tercihidir. [Google kotaları](https://developers.google.com/apps-script/guides/services/quotas) değişebilir. Kişisel hesapta günlük özellik okuma/yazma sınırı 50.000, eşzamanlı kullanıcı sınırı 30, çalıştırma süresi 6 dakikadır. Sheets ve Drive API kotalarını da kontrol edin. Gizli anahtar veya ücretli kaynak gerekmez. Serbest metin reddedilir ve hücreler formül yerine açık tiplerle yazılır. Sayıların gerçekten kurgusal olduğu teknik olarak kanıtlanamaz.
 
