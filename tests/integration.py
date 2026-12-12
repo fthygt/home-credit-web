@@ -58,7 +58,38 @@ def reconcile(source, rows, historical):
             and validate({k: rows[0][k] for k in raw}))
 
 
+def decode_transport(value):
+    match = re.fullmatch(
+        r"v1[|](\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)[|]([0-9]+(?:\.\d{1,2})?)", value)
+    if not match:
+        raise ValueError("transport format")
+    stamp, income = match.groups()
+    amount = Decimal(income)
+    if not 1 <= amount <= 10000000:
+        raise ValueError("income range")
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")), amount, None
+
+
 class Integration(unittest.TestCase):
+    def test_transport(self):
+        sql = Path("docs/typed-landing.sql").read_text(encoding="utf8")
+        self.assertIn("$.transport_v1", sql)
+        self.assertIn("CAST(NULL AS TIMESTAMP)", sql)
+        self.assertIn("AS NUMERIC", sql)
+        stamp = "2026-01-01T23:59:59.011Z"
+        for amount, cents in (("1.01", 101), ("180000.37", 18000037),
+                              ("9999999.99", 999999999), ("10000000", 1000000000)):
+            instant, income, validated = decode_transport(f"v1|{stamp}|{amount}")
+            self.assertEqual(instant.microsecond, 11000)
+            self.assertEqual(instant.utcoffset().total_seconds(), 0)
+            self.assertEqual(income * 100, cents)
+            self.assertIsNone(validated)
+        for bad in ("0", "1.001", "1,23", "10000000.01", "", "1e2"):
+            with self.assertRaises(ValueError):
+                decode_transport(f"v1|{stamp}|{bad}")
+        with self.assertRaises(ValueError):
+            decode_transport("v1|2026-01-01T23:59:59|180000.37")
+
     def setUp(self):
         self.row = dict(zip(raw, [str(uuid4()), "2026-01-01T00:00:00Z",
                                   schema["form_schema_version"], schema["data_contract_version"],

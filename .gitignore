@@ -17,6 +17,7 @@
 !/docs/integration-test-results.md
 !/docs/cost-and-quota.md
 !/docs/landing.sql
+!/docs/typed-landing.sql
 !/tests/integration.py
 !/tests/modes.py
 !/tests/quality.py
