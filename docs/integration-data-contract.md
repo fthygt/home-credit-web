@@ -1,5 +1,13 @@
 # Aktarım sözleşmesi
 
+## Hassasiyet kontrolü
+
+İş sözleşmesi 19 alan olarak kalır. Yalnız ikinci dosyada T sütunu `transport_v1` adlı teknik bir alandır. A:T aralığında, yeni kayıtlar için Zapier aynı adımda `v1|` sabiti, dinamik Submitted At, `|` sabiti ve dinamik Amt Income Total değerini bitişik yazar. Örnek: `v1|2026-01-01T23:59:59.011Z|180000.37`. T düz metindir. İlk kayıt değiştirilmez. T başlığını silmeyin ve satırları sıralamayın.
+
+[Salt okunur sorgu](typed-landing.sql) mantıksal 19 alanı üretir. Eski _row=1 için kaybolmuş 11 ms geri getirilemez. Yeni kayıtlarda UTC metni zorunludur. Gelir, en fazla iki ondalık hane ve kaynak tutarla uyum gerektirir. backend_only için eksik veya boş validated_at, TIMESTAMP türünde NULL olur. Fiziksel tiplerin denetimi için INFORMATION_SCHEMA sonucunu ayrı tutun.
+
+Fiziksel tip zorunlu hale gelirse ayrı onayla sürümlü, açık şemalı hedef tasarlayın. Eski satırda tam UTC değerini yalnızca özel kaynaktan iki anahtarla doğruladıktan sonra geri yükleyin. Otomatik geçmiş yüklemesi, yönetilen tabloyu değiştirme ve sahte doğrulama zamanı kullanmayın. Geri dönüşte önce Zap ve sync kapatılır. T içeren kayıtlar varken aralığı daraltmayın.
+
 Form 0.2.0, sözleşme 0.1.0. A–Q değerlerini aynı adlı kaynak alanından doğrudan seçin. Görünen etiketleri, örnek değerleri veya satır numarasını kullanmayın. Tipler beklenen mantıksal BigQuery tipleridir. Fiziksel tipleri ilk sync sonrası kontrol edin.
 
 | Sütun | Alan | Tip | Kural |

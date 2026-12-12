@@ -112,8 +112,12 @@ for (const [code,change] of [
   assert.equal(post(b).error,code);
 }
 assert.equal(tabs[0].rows.length,2);
+request.answers.amt_income_total=180000.37;
 const result = post(request);
 assert.equal(result.ok,true);
+assert.equal(tabs[0].rows[2][tabs[0].rows[0].indexOf("amt_income_total")],180000.37);
+assert.match(result.submitted_at,/\.\d{3}Z$/);
+assert.equal(tabs[0].rows[2][1],result.submitted_at);
 assert.equal(post(request).application_id,result.application_id);
 request.answers.amt_credit++;
 assert.equal(post(request).error,"CONFLICT");
