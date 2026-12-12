@@ -45,6 +45,7 @@ jobs:
           "$RUNNER_TEMP/ui/bin/python" tests/browser.py
           "$RUNNER_TEMP/ui/bin/python" tests/transport.py
           "$RUNNER_TEMP/ui/bin/python" tests/modes.py
+          "$RUNNER_TEMP/ui/bin/python" tests/quality.py
       - name: Stage approved release
         if: github.event_name != 'pull_request'
         env:

@@ -100,6 +100,7 @@ with sync_playwright() as engine:
         if mode != "success":
             page.get_by_text("Kayıt doğrulanamadı.",exact=False).wait_for()
             assert page.is_checked("#consent") and page.url.endswith("application.html")
+            assert "25000" in page.inner_text("#fields")
         else:
             page.wait_for_url(origin+"/success.html")
             assert "Sentetik başvuru kaydedildi" in page.inner_text("h1")

@@ -1,5 +1,7 @@
 # CreditLab Demo
 
+[Test planı](docs/test-plan.md) · [Kalite sonuçları](docs/test-results.md) · [Sunum kontrol listesi](docs/presentation-checklist.md)
+
 **[Kısa yönetim rehberi](docs/operations-guide.md)** · [Yayın](docs/deployment-guide.md) · [Sürümler](docs/release-management.md) · [Sunum](docs/presentation-mode.md) · [Geri dönüş](docs/rollback-guide.md)
 
 [Web sitesini açın](https://fthygt.github.io/home-credit-web/) · [Sunum QR kodu](assets/images/qr.png)
