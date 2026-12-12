@@ -1,5 +1,7 @@
 # CreditLab Demo
 
+[Aktarım rehberi](docs/live-ingestion-architecture.md) · [Entegrasyon testleri](docs/integration-test-results.md) — Canlı aktarım henüz doğrulanmadı.
+
 [Test planı](docs/test-plan.md) · [Kalite sonuçları](docs/test-results.md) · [Sunum kontrol listesi](docs/presentation-checklist.md)
 
 **[Kısa yönetim rehberi](docs/operations-guide.md)** · [Yayın](docs/deployment-guide.md) · [Sürümler](docs/release-management.md) · [Sunum](docs/presentation-mode.md) · [Geri dönüş](docs/rollback-guide.md)
