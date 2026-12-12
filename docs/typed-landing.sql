@@ -1,7 +1,7 @@
 -- GoogleSQL, read only. First data row is the single legacy record.
 WITH source_rows AS (
   SELECT t.*,
-    JSON_VALUE(TO_JSON_STRING(t), '$.transport_v1') AS wire,
+    t.transport_v_1 AS wire,
     JSON_VALUE(TO_JSON_STRING(t), '$.validated_at') AS validation_time
   FROM `PROJECT_ID.DATASET_ID.TABLE_ID` AS t
 ), decoded AS (

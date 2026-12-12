@@ -1,5 +1,19 @@
 # Paket 6 doğrulama kaydı
 
+## 13 Aralık 2026 — Ondalıklı tek kayıt regresyonu
+
+Türkiye saatine göre 00.07.18,408. Tek web gönderimi 302 → 200 ile başarı ekranına ulaştı (3,682 saniye). Makbuz, kimlik ve tekrar anahtarı eşleşti. Özel kopyalarda 11 eski ham satır ve eski aktarım satırı değişmedi. BigQuery'de eski satırın iş değerleri kontrol özetiyle doğrulandı. Son sayılar 12 ham, 2 aktarım, 2 EU hedef. Ana dosya özel, kabul kapalı.
+
+| Alan | Fiziksel hedef | Salt okunur mantıksal çıktı |
+|---|---|---|
+| submitted_at | FAIL — DATETIME, kesir yok | PASS — UTC TIMESTAMP, .408Z |
+| amt_income_total | FAIL — INTEGER → FLOAT | PASS — NUMERIC, 180000.37 |
+| validated_at | FAIL — sütun yok | PASS — TIMESTAMP türünde NULL |
+
+Kaynak B UTC metni taşır. Zap önizlemesi milisaniyeyi korudu. İkinci dosyada B tarih hücresine dönüşmüş ve kesri kaybetmiş. Aynı UTC değerinin T içindeki kopyası birebir korunmuş. Zapier yazma işlemi ile Sheets otomatik ayrıştırmasının etkisi ayrı ayrı ölçülmedi. R iki veri satırında da boş. İlk boş sync sonrasında tabloda veri oluşmadı. İki dolu kayıt sonrasında da R fiziksel şemada yok. Hiçbir dolu doğrulama zamanı olmadığı için connector tip çıkarımı ile kolon seçimini kesin ayırmak mümkün değil.
+
+Fivetran, Sheets transport_v1 alanını transport_v_1 olarak oluşturdu. [SQL](typed-landing.sql) gerçek tablo üzerinde dry run ile doğrulandı. Yeni satırın dört ilgili değeri parametre olarak verilerek aynı dönüşüm BigQuery'de tablo taramadan çalıştırıldı (0 bayt). Bu kontrol yönetilen tablonun tiplerini değiştirmez. Eski satırın kayıp 11 ms bilgisi geri kazanılmadı. Fiziksel uyum için [ayrı hedef önerisi](integration-data-contract.md) geçerlidir.
+
 ## 12 Aralık 2026 — Tek sentetik başvurunun gerçek aktarımı
 
 - PASS — Ana dosyada 10 eski satır değişmedi. 11. satır, ayrı aktarım dosyasındaki tek satır ve EU BigQuery hedefindeki tek satır aynı iki anahtarı, dokuz form değerini ve sürümleri taşıyor. Zap History başarılı.

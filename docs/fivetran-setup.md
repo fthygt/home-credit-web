@@ -1,5 +1,7 @@
 # Google Sheets bağlantısı
 
+Güncel kurulumda yalnız ayrı Home Credit – Integration Export dosyası okunur. validated_applications_export aralığı A:T olmalıdır. A:S ilk test düzeniydi. T sütunu hedefte transport_v_1 olur. Mevcut bağlantıyı yeniden oluşturmayın.
+
 [Google Sheets](https://fivetran.com/docs/connectors/files/google-sheets) tek adlandırılmış aralığı okuyabilir. [Google Drive](https://fivetran.com/docs/connectors/files/google-drive) dosya ve klasör aktarımına yöneliktir. Bu iş için Sheets tercih edildi.
 
 ## Erişim engeli
