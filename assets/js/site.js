@@ -1,4 +1,17 @@
 "use strict";
+const submission = Object.freeze({mode:"demo", endpoint:"", timeout:20000});
+const storedMode = submission.mode === "live";
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+if (storedMode) {
+  const notice = "Yalnızca sentetik verileri kullanın. Onayladığınız örnek yanıtlar özel Google tablosuna kaydedilir.";
+  document.querySelector("footer div").textContent = notice;
+  const intro = document.querySelector(".hero small");
+  if (intro) intro.textContent = notice;
+  const faq = document.querySelector("#faq details:last-of-type");
+  if (faq) faq.lastChild.textContent = notice;
+  const prompt = document.querySelector("form p");
+  if (prompt) prompt.textContent = notice + " * Zorunlu alan";
+}
 const menu = document.querySelector("#menu");
 if (menu) {
   const nav = document.querySelector("nav");
@@ -22,11 +35,14 @@ if (receipt) {
     const key = "creditlab-receipt";
     const data = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
-    if (data && /^DEMO-[A-F0-9]{12}$/.test(data.id) &&
-        Number.isInteger(data.time) && Math.abs(Date.now() - data.time) < 60000) {
-      document.querySelector("h1").textContent = "Demo tamamlandı";
+    const stored = storedMode && data?.stored === true && uuidPattern.test(data.id);
+    if (data && (stored || (!storedMode && /^DEMO-[A-F0-9]{12}$/.test(data.id))) &&
+        Number.isInteger(data.time) && Math.abs(Date.now() - (data.received ?? data.time)) < 60000) {
+      document.querySelector("h1").textContent = stored ? "Sentetik başvuru kaydedildi" : "Demo tamamlandı";
+      if (stored) document.querySelector(".result p").textContent =
+        "Örnek yanıtlar özel Google tablosuna kaydedildi. Gerçek kredi başvurusu yapılmadı.";
       const code = document.createElement("strong");
-      code.append("Demo takip numarası", document.createElement("br"), data.id);
+      code.append(stored ? "Sentetik kayıt numarası" : "Demo takip numarası", document.createElement("br"), data.id);
       receipt.append(code, "İşlem zamanı · " + new Date(data.time).toLocaleString("tr-TR"));
     }
   } catch {

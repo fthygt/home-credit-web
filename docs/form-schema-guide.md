@@ -1,5 +1,7 @@
 # Form şemasını değiştirme
 
+Sunucu için [geçiş planını](schema-migration.md) izleyin. JSON değişikliğinden sonra py tests/package.py ile paketi yenileyin. Serbest metin alanları gizlilik incelemesi tamamlanana kadar backend tarafından reddedilir. Kullanımdan çıkarılan koşul bağımlılıklarını da kaldırın.
+
 Codex'e örneğin “Örnek finansal profil bölümüne isteğe bağlı bir aralık alanı ekle, örnek değerini 5 yap, sürümü güncelle ve testleri çalıştır” diyebilirsiniz. Değişiklik için config/form-schema.json yeterlidir. Alanlara bağlı testleri ve veri sözleşmesini ayrıca kontrol edin.
 
 1. sections dizisinde bir bölüm seçin veya title ve fields içeren bölüm ekleyin. Önizleme otomatik oluşur.

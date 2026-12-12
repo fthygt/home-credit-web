@@ -2,7 +2,11 @@
 
 Demo yanıtları bellektedir. sessionStorage yalnızca rastgele demo numarası ve zamanı taşır. Sonuç ekranı okurken anahtarı siler ve bir dakikadan eski bilgiyi kabul etmez. Ekran açılmazsa anahtar sekme oturumu boyunca kalabilir. Bu bilgi kanıt niteliği taşımaz. Tarayıcı doğrulaması sunucu doğrulamasının yerini tutmaz.
 
-İstemci aynı kaynakla sınırlı içerik politikası kullanır. Formun ağ üzerinden gönderimi kapalıdır. Şema ve kullanıcı metni DOM metin düğümleriyle gösterilir. Üçüncü taraf izleme betiği yoktur. Statik barındırma istekleri GitHub altyapısına gider.
+Varsayılan demo form yanıtlarını göndermez. Başvuru sayfasının connect-src izni aynı kaynak ve iki Google Apps Script alanıyla sınırlıdır. Şema ve kullanıcı metni DOM metin düğümleriyle gösterilir. Üçüncü taraf izleme betiği yoktur. Statik barındırma istekleri GitHub altyapısına gider.
+
+URL ve CORS kimlik doğrulaması sağlamaz. doPost güvenilir istemci IP bilgisi vermez. IP başına bot engeli yoktur. 8 KiB istek sınırı, şema izin listesi, özel dosya kontrolü, 10 dakikalık pencere ve proje genelinde UTC dakikada 15, günde 150 geçerli deneme sınırı vardır. Tekrarlar da sayılır. Hatalı istekler bile çalıştırma ve özellik okuma kotası tüketebilir. Saldırıda dağıtımı arşivleyin. Kapatma yeni istekleri durdurur, başlamış yazma tamamlanabilir.
+
+Bu sınırlar uygulama tercihidir. [Google kotaları](https://developers.google.com/apps-script/guides/services/quotas) değişebilir. Kişisel hesapta günlük özellik okuma/yazma sınırı 50.000, eşzamanlı kullanıcı sınırı 30, çalıştırma süresi 6 dakikadır. Sheets ve Drive API kotalarını da kontrol edin. Gizli anahtar veya ücretli kaynak gerekmez. Serbest metin reddedilir ve hücreler formül yerine açık tiplerle yazılır. Sayıların gerçekten kurgusal olduğu teknik olarak kanıtlanamaz.
 
 Depo ve yayın herkese açıktır. Yalnızca incelenmiş demo dosyalarını ekleyin. Her gönderim öncesi hazırlanan farkı ve yayın listesini kontrol edin. Anahtarları, günlükleri, başvuruları ve ortam dosyalarını depoya veya istemciye koymayın. Sunucu sırlarını erişimi sınırlı sunucu yapılandırmasında tutun. Sızıntıda anahtarı iptal edip yenileyin.
 

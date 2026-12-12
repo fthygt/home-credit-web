@@ -6,7 +6,9 @@ Form 0.2.0, sözleşme 0.1.0 kullanır. Tarayıcıda answers nesnesi ile metadat
 
 name_contract_type için cash ve goods, name_income_type için salary, independent ve pension yalnızca test kodlarıdır. Kaggle kategorileriyle eşleşmeleri doğrulanmadı. amt_credit, amt_goods_price ve yıllık amt_income_total kurgusal demo birimindedir. cnt_children ve cnt_fam_members tam sayı, flag_own_car ve flag_own_realty mantıksal değerdir. Ürün fiyatı yalnızca goods seçiminde gönderim nesnesine girer. Demo sınırları finansal kuralları temsil etmez.
 
-## Gelecekteki sunucu sözleşmesi
+## Sunucu sözleşmesi
+
+Kaydedilmiş sentetik yanıt için submission_status değeri stored olur. Tarayıcı her farklı istek için idempotency_key olarak UUID v4 üretir. İsimsiz, aynı anahtarlı tekrar ancak normalleştirilmiş alan değerleri ve sürümler eşleşirse önceki sonucu alır. Eksik isteğe bağlı alan boş hücredir. Gizli alan hiç gönderilmez. [Taşıma sözleşmesi](submission-api.md) geçerlidir.
 
 config/form-schema.json içindeki metadata_example yalnızca şema örneğidir. null değerler kayıtta kabul edilmez. Sunucu aşağıdaki değerleri üretir veya yetkili yapılandırmadan doğrular.
 

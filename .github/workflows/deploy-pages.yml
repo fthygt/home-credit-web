@@ -24,11 +24,16 @@ jobs:
           persist-credentials: false
       - name: Validate and stage public files
         run: python3 tests/check.py
+      - name: Validate Apps Script with local service doubles
+        run: |
+          python3 tests/package.py
+          node tests/backend.cjs
       - name: Test Chromium flows and decode QR
         run: |
           python3 -m venv "$RUNNER_TEMP/ui"
           "$RUNNER_TEMP/ui/bin/pip" install --only-binary=:all: playwright==1.66.0 Pillow==13.0.0 zxing-cpp==3.2.2
           "$RUNNER_TEMP/ui/bin/python" tests/browser.py
+          "$RUNNER_TEMP/ui/bin/python" tests/transport.py
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name != 'pull_request'
         with:

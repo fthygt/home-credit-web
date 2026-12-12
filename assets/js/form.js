@@ -90,6 +90,35 @@ async function submitDemo(schema, answers, mode = "demo") {
   return {id: payload.application_id, time: Date.parse(payload.submitted_at)};
 }
 
+const retries = new Map();
+async function submitApplication(schema, answers) {
+  if (!storedMode) return submitDemo(schema, answers, submission.mode);
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(submission.endpoint)) throw Error("CONFIG");
+  const normalized = Object.fromEntries(Object.keys(answers).sort().map(k => [k,answers[k]]));
+  const body = {answers:normalized, is_demo:true, form_schema_version:schema.form_schema_version,
+    data_contract_version:schema.data_contract_version};
+  const fingerprint = JSON.stringify(body);
+  if (!retries.has(fingerprint)) retries.set(fingerprint, crypto.randomUUID());
+  body.idempotency_key = retries.get(fingerprint);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), submission.timeout);
+  try {
+    const response = await fetch(submission.endpoint, {
+      method:"POST", body:JSON.stringify(body), headers:{"Content-Type":"text/plain;charset=UTF-8"},
+      mode:"cors", redirect:"follow", credentials:"omit", referrerPolicy:"no-referrer", signal:controller.signal
+    });
+    if (!response.ok || response.type === "opaque") throw Error("HTTP");
+    const result = await response.json();
+    if (result.ok !== true || result.status !== "stored" || result.is_demo !== true ||
+        result.idempotency_key !== body.idempotency_key || typeof result.application_id !== "string" ||
+        !uuidPattern.test(result.application_id) || typeof result.submitted_at !== "string" ||
+        new Date(result.submitted_at).toISOString() !== result.submitted_at) throw Error("UNCONFIRMED");
+    return {stored:true,id:result.application_id,time:Date.parse(result.submitted_at),received:Date.now()};
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function start(schema) {
   validateSchema(schema);
   const sections = schema.sections;
@@ -202,7 +231,8 @@ function start(schema) {
     consent.type = "checkbox";
     consent.id = "consent";
     const label = node("label","","choice");
-    label.append(consent, "Yalnızca kurgusal bilgi kullandım. Bu işlemin eğitim demosu olduğunu anladım.");
+    label.append(consent, storedMode ? "Yalnızca kurgusal bilgi kullandım. Örnek yanıtların özel Google tablosuna kaydedilmesini kabul ediyorum." :
+      "Yalnızca kurgusal bilgi kullandım. Bu işlemin eğitim demosu olduğunu anladım.");
     const error = node("div","","error");
     error.id = "consent-error";
     error.setAttribute("role","alert");
@@ -219,7 +249,7 @@ function start(schema) {
     get("track").replaceChildren(...Array.from({length:sections.length+1},(_,i) => node("i","",i<=index?"filled":"")));
     heading.textContent = last ? "Başvuru önizlemesi" : sections[index].title;
     get("back").hidden = index === 0;
-    get("next").textContent = last ? "Demoyu tamamla" : "Devam et →";
+    get("next").textContent = last ? (storedMode ? "Örnek kaydı gönder" : "Demoyu tamamla") : "Devam et →";
     get("sample").hidden = last;
     statusBox.textContent = "";
     if (last) preview();
@@ -262,14 +292,17 @@ function start(schema) {
     for (const button of document.querySelectorAll("button,#consent")) button.disabled = true;
     statusBox.textContent = get("next").textContent = "Hazırlanıyor…";
     try {
-      const receipt = await submitDemo(schema,values);
+      const receipt = await submitApplication(schema,values);
       sessionStorage.setItem("creditlab-receipt",JSON.stringify(receipt));
       location.replace("success.html");
     } catch {
       busy = false;
       for (const button of document.querySelectorAll("button,#consent")) button.disabled = false;
-      get("next").textContent = "Demoyu tamamla";
-      statusBox.textContent = "Demo tamamlanamadı. Tarayıcı oturum izinlerini kontrol edin.";
+      get("next").textContent = storedMode ? "Tekrar dene" : "Demoyu tamamla";
+      statusBox.textContent = storedMode ?
+        "Kayıt doğrulanamadı. Sayfayı yenilemeden aynı yanıtlarla tekrar deneyin." :
+        "Demo tamamlanamadı. Tarayıcı oturum izinlerini kontrol edin.";
+      statusBox.scrollIntoView({block:"center"});
     }
   };
   form.hidden = get("reset").hidden = false;
