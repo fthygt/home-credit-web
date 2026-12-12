@@ -73,7 +73,10 @@ def decode_transport(value):
 class Integration(unittest.TestCase):
     def test_transport(self):
         sql = Path("docs/typed-landing.sql").read_text(encoding="utf8")
-        self.assertIn("$.transport_v1", sql)
+        self.assertIn("t.transport_v_1 AS wire", sql)
+        self.assertEqual(decode_transport("v1|2026-01-01T00:00:00.408Z|180000.37"),
+                         (datetime.fromisoformat("2026-01-01T00:00:00.408+00:00"),
+                          Decimal("180000.37"), None))
         self.assertIn("CAST(NULL AS TIMESTAMP)", sql)
         self.assertIn("AS NUMERIC", sql)
         stamp = "2026-01-01T23:59:59.011Z"

@@ -1,5 +1,7 @@
 # Zapier kurulum ve durdurma
 
+Güncel eşlemede A–S iş alanlarının yanında T için [transport_v1 kuralını](integration-data-contract.md) uygulayın. T önizlemesinde üç milisaniye basamağı, Z ve noktalı ondalık değer korunmalı.
+
 1. Zaps ve App connections içinde aynı kaynak, hedef ve hesap için taslaklar dahil arayın. Başka yazıcı varsa durun. [Free kapsamını](cost-and-quota.md) denetleyin. Sahip hesabının mevcut Google Sheets bağlantısını seçin. Yeni bağlantı gerekirse Sign in ile Google izin ekranında okuma ve yazma kapsamını inceleyin. İlgisiz dosyalara erişim gerekiyorsa onaylamadan durun. Dosyayı paylaşmayın.
 2. Taslak tetikleyici olarak Google Sheets → New Spreadsheet Row seçin. Home Credit – Application Pipeline → raw_applications, ilk satır başlık, yeni satırlar en altta. Sıralama, araya boş satır ekleme ve satır silme yapmayın. Test trigger eski örnek getirebilir. Bu örnekle Test action çalıştırmayın.
 3. Ayrı Home Credit – Integration Export dosyasında validated_applications seçin. Free ekranında tek işlem olarak desteklenirse Lookup Spreadsheet Row → Lookup Column application_id → Lookup Value kaynak application_id → Create if not found kullanın. Aksi halde Create Spreadsheet Row seçin. [A–S eşlemesini](integration-data-contract.md) uygulayın. Google Sheets arama ve oluşturma iki ayrı adım gerektirirse ücretli özelliği açmayın.

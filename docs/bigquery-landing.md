@@ -1,5 +1,7 @@
 # BigQuery EU kontrolü
 
+Güncel aktarımda [typed-landing.sql](typed-landing.sql) kullanın. Sheets T alanı BigQuery'de transport_v_1 adını aldı. Bu sorgu geçerli 19 alanı okuma sırasında üretir. Aşağıdaki ilk deney için hazırlanmış landing.sql, milisaniyeli UTC kaynağını kullanmaz.
+
 Mevcut home_credit, Kaggle kaynakları içindir. Hedef olarak kullanmayın. Erişilebilir dataset listesinden Fivetran bağlantısının varlığı anlaşılamaz. Destinations altında proje, EU veri konumu, işlem bölgesi, servis kimliği, mevcut şema, bağlantılar ve yazma kapsamını ayrı ayrı doğrulayın.
 
 [BigQuery kurulum rehberi](https://fivetran.com/docs/destinations/bigquery/setup-guide) BigQuery User rolünü tarif eder. Proje genelinde rol atamayın. Kimlik, gerekli işler, sadece ayrı landing alanına yazma, otomatik şema ve tablo oluşturma etkileri ile maliyet sınırını kullanıcıya sunun. EU uyuşmazlığında veya yetki hatasında durun. Mevcut hedefi yeniden yapılandırmayın.
