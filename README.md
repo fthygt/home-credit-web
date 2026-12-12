@@ -33,6 +33,12 @@ Canlı kontrol için son komuta `--live` ekleyin. Ekran görüntüleri screensho
 - config/form-schema.json bölümleri yönetir. [Şema rehberi](docs/form-schema-guide.md) ve [tasarım sistemi](docs/design-system.md) değişiklikleri açıklar.
 - tests/check.py yayın listesini, tests/browser.py etkileşimleri denetler. Yeni dosyalarda .gitignore ve yayın listesini birlikte gözden geçirin.
 - .github/workflows/deploy-pages.yml PR üzerinde test yapar. main güncellenince veya main üzerinde elle çalıştırılınca testlerden sonra yalnızca _site GitHub Pages'e gider.
-- backend/apps-script gelecekteki sunucu koduna ayrılmıştır. Sheets, Zapier, Fivetran, BigQuery, dbt, Cloud Run ve Looker Studio bağlantıları plan aşamasındadır.
+- backend/apps-script özel Sheets kaydı için Apps Script kaynaklarını içerir. Varsayılan demo Google'a veri göndermez. Pages yayını başvuru kabulünü açmaz. Diğer entegrasyonlar plan aşamasındadır.
+
+## Özel Google kurulumu
+
+`py tests/package.py` komutu google-setup/Kurulum.html üretir. Dosyayı yerel olarak açın. Önce [kurulum](docs/apps-script-setup.md) ve [test planını](docs/backend-testing.md) inceleyin. Kurulum çıktısı ve Google kimlikleri Git dışında kalır.
+
+[Tablolar](docs/google-sheets-schema.md) · [Gönderim API'si](docs/submission-api.md) · [Şema geçişi](docs/schema-migration.md)
 
 [Mimari](docs/architecture.md) · [Veri sözleşmesi](docs/data-contract.md) · [Güvenlik](docs/security.md) · [Yol haritası](docs/roadmap.md)
