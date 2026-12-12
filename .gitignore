@@ -10,6 +10,17 @@
 !/config/release.json
 !/tests/release.py
 !/tests/modes.py
+!/tests/quality.py
+!/tests/sheet_audit.py
+!/docs/test-plan.md
+!/docs/test-results.md
+!/docs/test-results.json
+!/docs/security-testing.md
+!/docs/mobile-testing.md
+!/docs/known-limitations.md
+!/docs/presentation-checklist.md
+quality-private/
+*.xlsx
 !/docs/deployment-guide.md
 !/docs/release-management.md
 !/docs/presentation-mode.md

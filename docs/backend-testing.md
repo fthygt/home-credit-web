@@ -1,16 +1,14 @@
 # Backend test planı
 
-## Google'a bağlanmayan kontroller
+## İzole kontroller
 
-README ortamında py tests/package.py ve node tests/backend.cjs çalıştırın. Node 20+ gerekir. Google servislerinin yerine bellek içi taklit kullanılır. py tests/check.py sonrası py tests/transport.py iki geçici HTTP sunucusuyla tarayıcı aktarımını sınar. Bu testler Google paylaşımı veya gerçek CORS sonucu kanıtlamaz.
+README ortamında py tests/package.py ve node tests/backend.cjs çalıştırın. Ardından py tests/check.py ile hazırlanan yerel paket üzerinde py tests/transport.py ve py tests/modes.py çalıştırın. Taklit servisler ve yerel HTTP sonuçları Google kayıt kanıtı değildir.
 
-## Özel tablo ve sınırlı gerçek test
+## Özel tablo ve onaylı gerçek test
 
-tests/google.py CI dışında çalışır. CREDITLAB_EXEC ortam değişkeni yalnız süreçte /exec adresini taşır. py tests/google.py closed boş gövde nesnesiyle kapalı cevabı denetler. py tests/google.py approved-write yalnız açık onay ve süreli pencere içindir. Yayımlanan siteyi 390 pikselde açar ve yalnız o tarayıcıda istemci ayarını değiştirir. Google yanıtına müdahale etmez. Toplam üç yeni satır beklenir. Tekrar çalıştırmak yeni anahtarlar üretir. Belirsiz sonuçta önce tabloyu inceleyin.
-
-1. verifyPipeline çıktısındaki başlangıç satır sayısını kaydedin. private=true, enabled=false olmalı. testPrivateWrite aynı anahtarı iki kez dener. Ham kayıt ve log birer artmalı, validated satır sayısı değişmemeli. Tablo ekranında UTC, tip ve başlıkları doğrulayın.
-2. [Kurulum](apps-script-setup.md) adımlarını izleyin. Onaysız anonim dağıtım açmayın. Kapalı POST isteğinde CLOSED ve sıfır artış beklenir. Google giriş sayfası, CORS engeli veya okunamayan yanıt başarı sayılmaz.
-3. Onaylı kısa pencerede gerçek Pages kaynağında uç noktayı yalnız test tarayıcısında yapılandırın. Mobil genişlikte sentetik gönderim yapın. Ağ panelinde POST, olası OPTIONS, yönlendirme ve okunabilir JSON'u kontrol edin. Sunucu kimliğini ve UTC zamanını tabloda karşılaştırın.
-4. İki farklı anahtarı ve ilk anahtarın aynısını aynı anda gönderin. İki yeni satır, iki benzersiz kimlik ve üç doğrulanmış yanıt beklenir. BUSY sonrası aynı anahtarla tekrar deneyin. Değiştirilmiş içerikle aynı anahtar CONFLICT vermeli ve sayı değişmemeli.
-5. disableSubmissions ve verifyPipeline çalıştırın. Kapanışta bir POST daha deneyin. Yeni kayıt oluşmamalı. Deneme kimliklerini ve sayıları özel test notlarında saklayın. Kayıtları silmeyin veya dış servise aktarmayın.
-6. Sorunda Apps Script Yürütmeler ekranındaki durum ve hata kodunu inceleyin. Tam istek, kimlik bilgisi veya kişisel veriyi günlüğe eklemeyin. Güvenilir tarayıcı yanıtı yoksa demo modunu koruyun. Ücretsiz alternatif olarak ayrı onayla Apps Script HTML Service ve google.script.run değerlendirilebilir.
+1. Başlangıçta verifyPipeline ile private=true, enabled=false ve altı eski satırı kontrol edin. Mevcut projede setupPipeline veya testPrivateWrite çalıştırmayın. Home Credit – Application Pipeline dosyasını File → Download → Microsoft Excel ile quality-private/before.xlsx olarak yerelde tutun. openpyxl ve defusedxml kurulu ortamda py tests/sheet_audit.py çalıştırın.
+2. CREDITLAB_EXEC yalnız işlem ortamında tanımlanır. py tests/release.py closed sürüm ve kapatma kontrolü yapar. py tests/google.py closed tarayıcı üzerinden yanıtı okur. Yazma testi CI dışında yalnız bir kez ve açık onayla çalışır.
+3. [Sunum rehberi](presentation-mode.md) ile önce live yayınını, sonra onaylı pencereyi açın. py tests/google.py approved-write canlı ayarları değiştirmeden 390 pikselde oturumsuz tarayıcı kullanır. Bir form, üç eşzamanlı farklı anahtar, aynı anahtarla iki eşzamanlı tekrar ve bir değişmiş içerik kontrol edilir. Dört satır artışı beklenir. Mevcut expected.json yeniden başlatmayı engeller.
+4. Başarılı veya başarısız çalışmanın hemen ardından disableSubmissions ve verifyPipeline çalıştırın. Kapalı yanıtı doğrulayın. Demo yayınını geri yükleyin. Sonuç netleşmeden tekrar göndermeyin. Dosyaları ve kayıtları koruyun.
+5. Son özel kopyayı quality-private/after.xlsx olarak kaydedin. py tests/sheet_audit.py --after ile kimlik, UTC zaman, alan ve değer tiplerini karşılaştırın. Bu test altı satırlık başlangıç ve dört yeni satırlık tek seferlik senaryo içindir. Sonraki testlerde yeni başlangıç belirlemek gerekir.
+6. Hata durumunda Apps Script Executions ekranındaki durumu inceleyin. Ham verileri, kimlikleri veya özel adresleri paylaşmayın.

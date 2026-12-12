@@ -47,12 +47,27 @@ const sample = () => ({
 const post = b => ctx.doPost({postData:{type:"text/plain",contents:typeof b==="string"?b:JSON.stringify(b)}});
 const request = sample();
 assert.equal(post(request).error,"CLOSED");
+assert.equal(typeof ctx.doGet,"undefined");
+assert.equal(Object.hasOwn(post(request),"answers"),false);
 assert.throws(()=>ctx.enableApprovedWindow());
 state.approved_once="yes";
 assert.throws(()=>ctx.enableApprovedWindow(),e=>e.publicCode==="SET_LIMITS");
 state.presentation_minutes="5";
 state.presentation_max="2";
+for (const key of ["presentation_minutes","presentation_max"]) {
+  const original = state[key];
+  for (const value of ["0","1.5","999","bad"]) {
+    state[key]=value;
+    assert.throws(()=>ctx.enableApprovedWindow(),e=>e.publicCode==="SET_LIMITS");
+  }
+  state[key]=original;
+}
 ctx.enableApprovedWindow();
+assert.equal(state.approved_once,"no");
+const current=state.window_version;
+state.window_version="0.0.1";
+assert.equal(post(sample()).error,"CLOSED");
+state.window_version=current;
 assert.equal(post("{").error,"JSON");
 assert.equal(post("x".repeat(8193)).error,"SIZE");
 for (const [code,change] of [
@@ -72,6 +87,14 @@ for (const [code,change] of [
   ["VERSION",b=>delete b.web_version],
   ["REQUEST",b=>b.is_demo=false],
   ["REQUEST",b=>b.application_id="fake"],
+  ["REQUEST",b=>b.submitted_at="2020-01-01"],
+  ["REQUEST",b=>b.source="other"],
+  ["REQUEST",b=>b.idempotency_key="not-a-uuid"],
+  ["REQUEST",b=>delete b.idempotency_key],
+  ["REQUEST",b=>b.submission_enabled=true],
+  ["REQUEST",b=>b.action="read"],
+  ["VERSION",b=>b.form_schema_version="0.1.0"],
+  ["UNSAFE",b=>b.answers.name_income_type="<b>example</b>"],
   ["UNSAFE",b=>b.answers.name_income_type="  =1+1"],
   ["UNSAFE",b=>b.answers.name_income_type="<script>"]
 ]) {
@@ -107,6 +130,7 @@ state.minute=new Date().toISOString().slice(0,16)+"|15";
 assert.equal(post(sample()).error,"LIMIT");
 state.until_ms="1";
 assert.equal(post(sample()).error,"CLOSED");
+assert.throws(()=>ctx.enableApprovedWindow(),e=>e.publicCode==="APPROVAL");
 ctx.disableSubmissions();
 ctx.enterMaintenance();
 state.approved_once="yes";
@@ -118,3 +142,23 @@ assert.equal(post(sample()).backend_version,ctx.release_().backend_version);
 assert.equal(state.submission_enabled,"false");
 assert.equal(busy,false);
 console.log("PASS local doubles: schema, validation, privacy, lock, limits, retry; expected=3 actual=3");
+const history = JSON.stringify(tabs[0].rows);
+Object.assign(state,{minute:"",approved_once:"yes"});
+ctx.enableApprovedWindow();
+const cash = sample();
+cash.answers.name_contract_type="cash";
+delete cash.answers.amt_goods_price;
+const a = post(cash);
+const b = post({...cash,idempotency_key:crypto.randomUUID()});
+assert.equal(a.ok && b.ok,true);
+assert.notEqual(a.application_id,b.application_id);
+assert.equal(tabs[0].rows.at(-1)[10],"");
+assert.equal(JSON.stringify(tabs[0].rows.slice(0,-2)),history);
+const header=tabs[0].rows[0];
+tabs[0].rows[0]=[...header,"future_field"];
+assert.equal(post(sample()).error,"SCHEMA");
+tabs[0].rows[0]=header;
+assert.equal(tabs[0].rows.length,6);
+assert.equal(JSON.stringify(tabs[0].rows.slice(0,-2)),history);
+ctx.disableSubmissions();
+console.log("PASS isolated migration guard, historical rows unchanged, new keys and blank cell; expected=5 actual=5");

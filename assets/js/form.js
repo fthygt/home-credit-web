@@ -234,7 +234,7 @@ function start(schema) {
           choices.includes(f.type) ? f.options[value] : String(value);
         list.append(node("dt",f.label),node("dd",text));
       }
-      get("fields").append(node("h3",section.title),list);
+      get("fields").append(node("h2",section.title),list);
     }
     const consent = node("input");
     consent.type = "checkbox";
