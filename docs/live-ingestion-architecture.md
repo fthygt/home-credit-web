@@ -1,6 +1,6 @@
 # Canlı aktarım için kısa yönetim rehberi
 
-Durum: hazırlık. Site DEMO, kabul kapalı kalmalı. Bu belgeler bağlantı oluşturmaz.
+Doğrulanan akışta Zapier ayrı Home Credit – Integration Export dosyasına yazar. Aşağıdaki sayılar ilk deneye aittir. Yeni testte başlangıcı yeniden sayın. Site DEMO, kabul kapalı kalmalı. Bu belgeler bağlantı oluşturmaz.
 
 1. [Kota ve planları](cost-and-quota.md) ve mevcut bağlantıları denetleyin. Aynı iş için ikinci otomasyon oluşturmayın.
 2. [Zapier](zapier-setup.md) ile özel dosyada raw_applications → validated_applications eşlemesini taslakta inceleyin. Apps Script tek ham veri yazıcısıdır. Zap satır taşır. Kaynakta elle düzenleme veya başka yazıcı güven varsayımını bozar.

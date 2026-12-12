@@ -20,14 +20,15 @@ SELECT COUNT(*) AS total_rows, COUNT(DISTINCT application_id) AS unique_ids,
     AND name_income_type IN ('salary','independent','pension')
     AND amt_income_total BETWEEN 1 AND 10000000 AND ROUND(amt_income_total,2) = amt_income_total
     AND cnt_fam_members BETWEEN 1 AND 20 AND cnt_children BETWEEN 0 AND 19
-    AND validated_at IS NULL AND validation_status = 'backend_only', FALSE)) AS errors
-FROM `PROJECT_ID.DATASET_ID.TABLE_ID`;
+    AND JSON_VALUE(TO_JSON_STRING(t), '$.validated_at') IS NULL
+    AND validation_status = 'backend_only', FALSE)) AS errors
+FROM `PROJECT_ID.DATASET_ID.TABLE_ID` AS t;
 
 -- Only after type and quality checks. Ignore sync metadata, reject conflicting versions and reused keys.
 WITH versions AS (
   SELECT DISTINCT
     application_id,
-    submitted_at,
+    CAST(submitted_at AS TIMESTAMP) AS submitted_at,
     form_schema_version,
     data_contract_version,
     source,
@@ -38,14 +39,14 @@ WITH versions AS (
     amt_credit,
     amt_goods_price,
     name_income_type,
-    amt_income_total,
+    CAST(amt_income_total AS NUMERIC) AS amt_income_total,
     cnt_fam_members,
     cnt_children,
     flag_own_car,
     flag_own_realty,
-    validated_at,
+    CAST(JSON_VALUE(TO_JSON_STRING(t), '$.validated_at') AS TIMESTAMP) AS validated_at,
     validation_status
-  FROM `PROJECT_ID.DATASET_ID.TABLE_ID`
+  FROM `PROJECT_ID.DATASET_ID.TABLE_ID` AS t
 )
 SELECT * FROM versions
 WHERE application_id IS NOT NULL AND idempotency_key IS NOT NULL

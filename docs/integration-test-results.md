@@ -1,6 +1,13 @@
 # Paket 6 doğrulama kaydı
 
-## Gerçek sistem ve özel kopya
+## 12 Aralık 2026 — Tek sentetik başvurunun gerçek aktarımı
+
+- PASS — Ana dosyada 10 eski satır değişmedi. 11. satır, ayrı aktarım dosyasındaki tek satır ve EU BigQuery hedefindeki tek satır aynı iki anahtarı, dokuz form değerini ve sürümleri taşıyor. Zap History başarılı.
+- FAIL — Birebir şema ve zaman hassasiyeti korunmadı. Sheets aktarımında UTC metni saat dilimsiz tarihe dönüştü ve 11 ms kayboldu. BigQuery'de submitted_at DATETIME, amt_income_total INTEGER, boş validated_at yok. Ondalıklı gelir denenmedi. [SQL](landing.sql) yalnızca okuma sırasında tipleri uyarlar.
+- Türkiye saatiyle tıklama 23.33.53, sunucu zamanı 23.33.56,011, bildirilen Zap çalışması 23.36.28, Fivetran damgası 23.37.38. Yaklaşık 225 saniye. Tek tek yazma süreleri ölçülmedi. Tarayıcı yönlendirme sonrasında yanıt gövdesini okuyamadı. Tekrar gönderim yapılmadı.
+- PASS — Son kontrol DEMO, CLOSED, özel ana dosya, 11 ham satır. Gerçek tekrar denemesi ve otomatik altı saatlik döngü test edilmedi.
+
+## Ön hazırlık sırasında kaydedilen bulgular
 
 - PASS — Başlangıç main 4a515e7, Pages DEMO ve Apps Script CLOSED. Web ve backend 0.4.0. Form 0.2.0, sözleşme 0.1.0.
 - PASS — BigQuery metadata kontrolünde home_credit EU. Veri sorgusu, IAM veya kaynak değişikliği yapılmadı.

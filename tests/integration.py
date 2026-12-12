@@ -71,7 +71,9 @@ class Integration(unittest.TestCase):
                          list(zip("ABCDEFGHIJKLMNOPQRS", target)))
         self.assertEqual(len(target), 19)
         sql = Path("docs/landing.sql").read_text(encoding="utf8")
-        self.assertEqual(sql.split("SELECT DISTINCT")[1].split("FROM")[0].replace(",", " ").split(), target)
+        projection = sql.split("SELECT DISTINCT")[1].split("FROM")[0]
+        self.assertEqual([line.rstrip(",").split()[-1] for line in projection.splitlines()
+                          if line.strip()], target)
 
     def test_invalid(self):
         for key, value in dict(application_id="bad", submitted_at="yesterday", is_demo=1,

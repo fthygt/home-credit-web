@@ -1,6 +1,6 @@
 # CreditLab Demo
 
-[Aktarım rehberi](docs/live-ingestion-architecture.md) · [Entegrasyon testleri](docs/integration-test-results.md) — Canlı aktarım henüz doğrulanmadı.
+[Aktarım rehberi](docs/live-ingestion-architecture.md) · [Entegrasyon testleri](docs/integration-test-results.md) — Tek kayıtla aktarım doğrulandı. Şema farkları test raporunda.
 
 [Test planı](docs/test-plan.md) · [Kalite sonuçları](docs/test-results.md) · [Sunum kontrol listesi](docs/presentation-checklist.md)
 
