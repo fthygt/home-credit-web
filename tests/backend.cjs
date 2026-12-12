@@ -35,6 +35,15 @@ vm.runInContext(fs.readFileSync("google-setup/Code.gs","utf8"),ctx);
 assert.deepEqual(JSON.parse(JSON.stringify(ctx.schema_())),schema);
 ctx.setupPipeline();
 ctx.verifyPipeline();
+const mapping = fs.readFileSync("docs/integration-data-contract.md","utf8")
+  .split(/\r?\n/).filter(line=>/^\| [A-S] \|/.test(line)).map(line=>line.split("|")[2].trim());
+assert.deepEqual([...tabs[0].rows[0]],mapping.slice(0,17));
+assert.deepEqual([...tabs[1].rows[0]],mapping);
+const permissions = ctx.Drive.Permissions;
+const originalList = permissions.list;
+permissions.list = ()=>({permissions:[...originalList().permissions,{type:"user",role:"reader"}]});
+assert.throws(()=>ctx.verifyPipeline());
+permissions.list = originalList;
 assert.throws(()=>ctx.setupPipeline());
 ctx.testPrivateWrite();
 assert.equal(tabs[1].rows.length,1);

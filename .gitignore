@@ -9,6 +9,15 @@
 !/config/form-schema.json
 !/config/release.json
 !/tests/release.py
+!/docs/zapier-setup.md
+!/docs/fivetran-setup.md
+!/docs/live-ingestion-architecture.md
+!/docs/integration-data-contract.md
+!/docs/bigquery-landing.md
+!/docs/integration-test-results.md
+!/docs/cost-and-quota.md
+!/docs/landing.sql
+!/tests/integration.py
 !/tests/modes.py
 !/tests/quality.py
 !/tests/sheet_audit.py

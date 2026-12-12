@@ -38,6 +38,7 @@ jobs:
         run: |
           python3 tests/package.py
           node tests/backend.cjs
+          python3 tests/integration.py
       - name: Test Chromium flows and decode QR
         run: |
           python3 -m venv "$RUNNER_TEMP/ui"

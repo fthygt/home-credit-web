@@ -5,4 +5,4 @@
 3. Apps Script ve Sheets kaynakları hazır. Özel kurulum, gerçek kayıt ve tarayıcı doğrulaması dağıtım başına izlenir.
 4. Sürümlü Pages yayını, bakım ve kontrollü sunum. [Yönetim rehberi](operations-guide.md)
 5. [Fonksiyonel, mobil ve güvenlik testleri](test-results.md). Fiziksel cihaz kontrolü ayrıca yapılabilir.
-6. Zapier ve Fivetran hazırlığı
+6. [Zapier, Fivetran ve BigQuery hazırlığı](live-ingestion-architecture.md). Hesap ve erişim kontrolleri tamamlanmadan canlı test yapılmaz.
