@@ -7,6 +7,7 @@ import json
 import sys
 import time
 from playwright.sync_api import sync_playwright
+from release import versions
 
 keys = []
 preflight = []
@@ -53,7 +54,11 @@ class Mock(SimpleHTTPRequestHandler):
                 self.send_header("Access-Control-Allow-Origin","*")
             self.send_header("Content-Type","application/json")
             self.end_headers()
-            self.wfile.write(json.dumps(dict(ok=mode!="failed",status="stored",is_demo=True,
+            failures = ("failed","CLOSED","LIMIT","STORAGE","VERSION")
+            info = versions()
+            if mode == "mismatch":
+                info["backend_version"] = "0.0.0"
+            self.wfile.write(json.dumps(dict(**info,ok=mode not in failures,error=mode,status="stored",is_demo=True,
                 application_id="01234567-89ab-4cde-8012-123456789abc",
                 submitted_at="2026-01-01T00:00:00.000Z",
                 idempotency_key="wrong" if mode=="wrong" else keys[-1])).encode())
@@ -89,7 +94,7 @@ with sync_playwright() as engine:
     for _ in range(3):
         page.click("#next")
     page.check("#consent")
-    for mode in ("offline","timeout","cors","failed","wrong","success"):
+    for mode in ("offline","timeout","cors","failed","wrong","CLOSED","LIMIT","STORAGE","VERSION","mismatch","success"):
         before = len(keys)
         page.click("#next")
         if mode != "success":
@@ -102,7 +107,7 @@ with sync_playwright() as engine:
         print("PASS loopback",mode)
     assert not preflight and len(set(keys))==1 and len(keys)>=6
     contract = json.loads(Path("_site/config/form-schema.json").read_text("utf8"))
-    expected = {key:contract[key] for key in ("form_schema_version","data_contract_version")}
+    expected = versions()
     expected.update(is_demo=True,idempotency_key=keys[0],answers={
         f["id"]:f["sample"] for section in contract["sections"] for f in section["fields"]
     })

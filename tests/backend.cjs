@@ -39,6 +39,7 @@ assert.throws(()=>ctx.setupPipeline());
 ctx.testPrivateWrite();
 assert.equal(tabs[1].rows.length,1);
 const sample = () => ({
+  ...ctx.release_(),
   idempotency_key:crypto.randomUUID(),is_demo:true,form_schema_version:schema.form_schema_version,
   data_contract_version:schema.data_contract_version,
   answers:Object.fromEntries(schema.sections.flatMap(s=>s.fields.map(f=>[f.id,f.sample])))
@@ -48,6 +49,9 @@ const request = sample();
 assert.equal(post(request).error,"CLOSED");
 assert.throws(()=>ctx.enableApprovedWindow());
 state.approved_once="yes";
+assert.throws(()=>ctx.enableApprovedWindow(),e=>e.publicCode==="SET_LIMITS");
+state.presentation_minutes="5";
+state.presentation_max="2";
 ctx.enableApprovedWindow();
 assert.equal(post("{").error,"JSON");
 assert.equal(post("x".repeat(8193)).error,"SIZE");
@@ -64,6 +68,8 @@ for (const [code,change] of [
   ["HIDDEN",b=>b.answers.name_contract_type="cash"],
   ["VERSION",b=>b.form_schema_version="9"],
   ["VERSION",b=>b.data_contract_version="9"],
+  ["VERSION",b=>b.backend_version="9"],
+  ["VERSION",b=>delete b.web_version],
   ["REQUEST",b=>b.is_demo=false],
   ["REQUEST",b=>b.application_id="fake"],
   ["UNSAFE",b=>b.answers.name_income_type="  =1+1"],
@@ -94,6 +100,7 @@ const retry=sample();
 assert.equal(post(retry).error,"STORAGE");
 loseAck=false;
 assert.equal(post(retry).duplicate,true);
+assert.equal(post(sample()).error,"LIMIT");
 assert.equal(tabs[0].rows.length,4);
 assert.equal(tabs[2].rows.length,4);
 state.minute=new Date().toISOString().slice(0,16)+"|15";
@@ -101,6 +108,13 @@ assert.equal(post(sample()).error,"LIMIT");
 state.until_ms="1";
 assert.equal(post(sample()).error,"CLOSED");
 ctx.disableSubmissions();
+ctx.enterMaintenance();
+state.approved_once="yes";
+assert.throws(()=>ctx.enableApprovedWindow(),e=>e.publicCode==="CLOSE_FIRST");
+assert.equal(post(sample()).error,"CLOSED");
+ctx.returnToDemo();
+assert.equal(post(sample()).error,"CLOSED");
+assert.equal(post(sample()).backend_version,ctx.release_().backend_version);
 assert.equal(state.submission_enabled,"false");
 assert.equal(busy,false);
 console.log("PASS local doubles: schema, validation, privacy, lock, limits, retry; expected=3 actual=3");

@@ -92,10 +92,15 @@ async function submitDemo(schema, answers, mode = "demo") {
 
 const retries = new Map();
 async function submitApplication(schema, answers) {
+  if (maintenance) throw Error("MAINTENANCE");
   if (!storedMode) return submitDemo(schema, answers, submission.mode);
+  if (!release.web_version || !release.backend_version ||
+      release.form_schema_version !== schema.form_schema_version ||
+      release.data_contract_version !== schema.data_contract_version) throw Error("VERSION");
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(submission.endpoint)) throw Error("CONFIG");
   const normalized = Object.fromEntries(Object.keys(answers).sort().map(k => [k,answers[k]]));
-  const body = {answers:normalized, is_demo:true, form_schema_version:schema.form_schema_version,
+  const body = {answers:normalized, is_demo:true, web_version:release.web_version,
+    backend_version:release.backend_version, form_schema_version:schema.form_schema_version,
     data_contract_version:schema.data_contract_version};
   const fingerprint = JSON.stringify(body);
   if (!retries.has(fingerprint)) retries.set(fingerprint, crypto.randomUUID());
@@ -109,6 +114,10 @@ async function submitApplication(schema, answers) {
     });
     if (!response.ok || response.type === "opaque") throw Error("HTTP");
     const result = await response.json();
+    if (result?.ok === false && ["VERSION","LIMIT","CLOSED","BUSY","STORAGE"].includes(result.error))
+      throw Error(result.error);
+    for (const key of ["web_version","backend_version","form_schema_version","data_contract_version"])
+      if (result?.[key] !== body[key]) throw Error("VERSION");
     if (result.ok !== true || result.status !== "stored" || result.is_demo !== true ||
         result.idempotency_key !== body.idempotency_key || typeof result.application_id !== "string" ||
         !uuidPattern.test(result.application_id) || typeof result.submitted_at !== "string" ||
@@ -295,12 +304,19 @@ function start(schema) {
       const receipt = await submitApplication(schema,values);
       sessionStorage.setItem("creditlab-receipt",JSON.stringify(receipt));
       location.replace("success.html");
-    } catch {
+    } catch (error) {
       busy = false;
       for (const button of document.querySelectorAll("button,#consent")) button.disabled = false;
       get("next").textContent = storedMode ? "Tekrar dene" : "Demoyu tamamla";
+      const messages = new Map([
+        ["CLOSED","Başvuru kabulü kapalı veya sunum süresi doldu."],
+        ["LIMIT","Başvuru sınırına ulaşıldı. Sunum sorumlusuna danışın."],
+        ["VERSION","Sürümler uyuşmuyor. Sunum sorumlusuna danışın."],
+        ["CONFIG","Sunum bağlantısı kullanılamıyor."],
+        ["BUSY","Sistem meşgul. Aynı yanıtlarla tekrar deneyin."]
+      ]);
       statusBox.textContent = storedMode ?
-        "Kayıt doğrulanamadı. Sayfayı yenilemeden aynı yanıtlarla tekrar deneyin." :
+        "Kayıt doğrulanamadı. " + (messages.get(error.message) || "Sayfayı yenilemeden aynı yanıtlarla tekrar deneyin.") :
         "Demo tamamlanamadı. Tarayıcı oturum izinlerini kontrol edin.";
       statusBox.scrollIntoView({block:"center"});
     }
@@ -309,7 +325,7 @@ function start(schema) {
   render(false);
 }
 
-fetch("config/form-schema.json", {mode:"same-origin",redirect:"error"})
+if (!maintenance) fetch("config/form-schema.json", {mode:"same-origin",redirect:"error"})
   .then(response => {
     if (!response.ok) throw Error("Unavailable");
     return response.json();

@@ -1,6 +1,19 @@
 "use strict";
+const release = Object.freeze(/* RELEASE */{});
 const submission = Object.freeze({mode:"demo", endpoint:"", timeout:20000});
 const storedMode = submission.mode === "live";
+const maintenance = !["demo","live"].includes(submission.mode);
+const tag = document.querySelector(".tag");
+if (tag && storedMode) tag.textContent = "Canlı sunum · Sentetik kayıt";
+if (maintenance) {
+  const notice = "Bakım sürüyor. Başvuru gönderimi geçici olarak kapalı.";
+  if (tag) tag.textContent = "Bakım modu";
+  const intro = document.querySelector(".hero p");
+  if (intro) intro.textContent = notice;
+  for (const link of document.querySelectorAll('a[href="application.html"]')) link.hidden = true;
+  const box = document.querySelector("#status");
+  if (box) box.textContent = notice;
+}
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 if (storedMode) {
   const notice = "Yalnızca sentetik verileri kullanın. Onayladığınız örnek yanıtlar özel Google tablosuna kaydedilir.";
@@ -36,7 +49,7 @@ if (receipt) {
     const data = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
     const stored = storedMode && data?.stored === true && uuidPattern.test(data.id);
-    if (data && (stored || (!storedMode && /^DEMO-[A-F0-9]{12}$/.test(data.id))) &&
+    if (!maintenance && data && (stored || (!storedMode && /^DEMO-[A-F0-9]{12}$/.test(data.id))) &&
         Number.isInteger(data.time) && Math.abs(Date.now() - (data.received ?? data.time)) < 60000) {
       document.querySelector("h1").textContent = stored ? "Sentetik başvuru kaydedildi" : "Demo tamamlandı";
       if (stored) document.querySelector(".result p").textContent =

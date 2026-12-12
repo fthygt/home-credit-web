@@ -13,12 +13,13 @@ function parse_(e) {
       Utilities.newBlob(post.contents).getBytes().length > MAX_BYTES) fail_("SIZE");
   let body;
   try { body = JSON.parse(post.contents); } catch (_) { fail_("JSON"); }
-  const allowed = ["form_schema_version","data_contract_version","is_demo","idempotency_key","answers"];
+  const allowed = ["web_version","backend_version","form_schema_version","data_contract_version","is_demo","idempotency_key","answers"];
   if (!object_(body) || Object.keys(body).some(k => !allowed.includes(k)) ||
       !object_(body.answers) || body.is_demo !== true ||
       typeof body.idempotency_key !== "string" || !UUID.test(body.idempotency_key)) fail_("REQUEST");
   const schema = schema_();
-  if (body.form_schema_version !== schema.form_schema_version ||
+  if (body.web_version !== release_().web_version || body.backend_version !== release_().backend_version ||
+      body.form_schema_version !== schema.form_schema_version ||
       body.data_contract_version !== schema.data_contract_version) fail_("VERSION");
   const fields = fields_();
   const answers = body.answers;

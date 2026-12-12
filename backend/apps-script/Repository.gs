@@ -12,7 +12,7 @@ function rowData_(row) {
   })};
 }
 
-function save_(request) {
+function save_(request, publicWrite) {
   const id = properties_().getProperty("sheet_id");
   checkPrivate_(id);
   const schema = schema_();
@@ -24,6 +24,11 @@ function save_(request) {
   const record = old[0] || [Utilities.getUuid(),new Date().toISOString(),...tail];
   if (tail.some((v,i) => (record[i+2] ?? "") !== v)) fail_("CONFLICT");
   if (!old.length) {
+    if (publicWrite) {
+      const ceiling = Number(properties_().getProperty("row_ceiling"));
+      if (!open_()) fail_("CLOSED");
+      if (!Number.isSafeInteger(ceiling) || rows.length >= ceiling) fail_("LIMIT");
+    }
     const log = [Utilities.getUuid(),record[0],record[1],"append","stored",""];
     const requests = [record,log].map((data,index) => ({
       appendCells:{sheetId:index === 0 ? 1 : 3, rows:[rowData_(data)], fields:"userEnteredValue"}
