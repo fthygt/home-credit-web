@@ -38,7 +38,7 @@
           "max": 1000000,
           "step": 1,
           "placeholder": "Ör. 25000",
-          "description": "1 ile 1.000.000 arasında bir tam sayı girin."
+          "description": "Toplam kredi tutarını 1 ile 1.000.000 arasında tam sayı olarak girin. Taksit tutarını kullanmayın."
         },
         {
           "id": "amt_goods_price",
@@ -85,6 +85,7 @@
           "min": 1,
           "max": 10000000,
           "step": 0.01,
+          "description": "Yıllık toplam geliri krediyle aynı kurgusal birimde girin. 1 ile 10.000.000 arasında en fazla iki ondalık basamak kullanın.",
           "placeholder": "Ör. 25000"
         }
       ]
