@@ -59,8 +59,8 @@ class Mock(SimpleHTTPRequestHandler):
             if mode == "mismatch":
                 info["backend_version"] = "0.0.0"
             self.wfile.write(json.dumps(dict(**info,ok=mode not in failures,error=mode,status="stored",is_demo=True,
-                application_id="01234567-89ab-4cde-8012-123456789abc",
-                submitted_at="2026-01-01T00:00:00.000Z",
+                application_id="invalid" if mode=="bad_id" else "01234567-89ab-4cde-8012-123456789abc",
+                submitted_at="invalid" if mode=="bad_time" else "2026-01-01T00:00:00.000Z",
                 idempotency_key="wrong" if mode=="wrong" else keys[-1])).encode())
             return
         super().do_GET()
@@ -94,7 +94,7 @@ with sync_playwright() as engine:
     for _ in range(3):
         page.click("#next")
     page.check("#consent")
-    for mode in ("offline","timeout","cors","failed","wrong","CLOSED","LIMIT","STORAGE","VERSION","mismatch","success"):
+    for mode in ("offline","timeout","cors","failed","wrong","CLOSED","LIMIT","STORAGE","VERSION","mismatch","bad_id","bad_time","success"):
         before = len(keys)
         page.click("#next")
         if mode != "success":

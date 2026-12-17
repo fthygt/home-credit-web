@@ -44,8 +44,9 @@ function parse_(e) {
     } else if (["checkbox","boolean"].includes(f.type)) {
       if (typeof value !== "boolean" || (required && f.type === "checkbox" && !value)) fail_("BOOLEAN");
     } else if (["number","decimal","range","integer"].includes(f.type)) {
+      if (!Number.isFinite(value)) fail_("NUMBER");
       const units = (value - (f.min || 0)) / (f.step || 1);
-      if (!Number.isFinite(value) || value < f.min || value > f.max ||
+      if (value < f.min || value > f.max ||
           (f.type === "integer" && !Number.isSafeInteger(value)) ||
           ((f.step || f.type === "range") && Math.abs(units - Math.round(units)) > 1e-7)) fail_("NUMBER");
     } else {
