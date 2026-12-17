@@ -83,6 +83,7 @@ for (const [code,change] of [
   ["REQUIRED",b=>delete b.answers.amt_credit],
   ["REQUIRED",b=>delete b.answers.amt_goods_price],
   ["NUMBER",b=>b.answers.amt_credit="1"],
+  ["NUMBER",b=>b.answers.amt_credit={toString:null}],
   ["NUMBER",b=>b.answers.amt_credit=0],
   ["NUMBER",b=>b.answers.amt_credit=1000001],
   ["NUMBER",b=>b.answers.amt_income_total=1.123],
