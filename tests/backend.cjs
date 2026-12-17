@@ -87,6 +87,10 @@ for (const [code,change] of [
   ["NUMBER",b=>b.answers.amt_credit=0],
   ["NUMBER",b=>b.answers.amt_credit=1000001],
   ["NUMBER",b=>b.answers.amt_income_total=1.123],
+  ["NUMBER",b=>b.answers.amt_credit=14000.5],
+  ["NUMBER",b=>b.answers.amt_income_total=10000000.01],
+  ["NUMBER",b=>b.answers.amt_income_total=0],
+  ["REQUIRED",b=>delete b.answers.amt_income_total],
   ["BOOLEAN",b=>b.answers.flag_own_car=1],
   ["OPTION",b=>b.answers.name_income_type="other"],
   ["FIELD",b=>b.answers.other=true],
@@ -134,9 +138,18 @@ assert.equal(post(sample()).error,"STORAGE");
 broken=false;
 loseAck=true;
 const retry=sample();
+retry.answers.amt_income_total=249000.01;
+retry.answers.amt_credit=320000;
+retry.answers.name_contract_type="cash";
+delete retry.answers.amt_goods_price;
 assert.equal(post(retry).error,"STORAGE");
 loseAck=false;
-assert.equal(post(retry).duplicate,true);
+const repeated=post(retry);
+assert.equal(repeated.duplicate,true);
+assert.notEqual(repeated.application_id,result.application_id);
+for (const field of ["amt_income_total","amt_credit"]) {
+  assert.equal(tabs[0].rows[3][tabs[0].rows[0].indexOf(field)],retry.answers[field]);
+}
 assert.equal(post(sample()).error,"LIMIT");
 assert.equal(tabs[0].rows.length,4);
 assert.equal(tabs[2].rows.length,4);
