@@ -28,7 +28,8 @@ const ctx = vm.createContext({
   LockService:{getScriptLock:()=>({tryLock:()=>busy?false:(busy=true),releaseLock:()=>busy=false})},
   Sheets:{Spreadsheets:api},
   Drive:{Files:{list:()=>({})},Permissions:{list:()=>({permissions:privateFile?[{type:"user",role:"owner"}]:[]})}},
-  Utilities:{getUuid:crypto.randomUUID,newBlob:s=>({getBytes:()=>Buffer.from(s)})},
+  Utilities:{DigestAlgorithm:{SHA_256:"sha256"}, Charset:{UTF_8:"utf8"},
+    computeDigest:(alg,text)=>crypto.createHash(alg).update(text).digest(),getUuid:crypto.randomUUID,newBlob:s=>({getBytes:()=>Buffer.from(s)})},
   ContentService:{createTextOutput:text=>({setMimeType:()=>JSON.parse(text)}),MimeType:{JSON:1}}
 });
 vm.runInContext(fs.readFileSync("google-setup/Code.gs","utf8"),ctx);
@@ -83,9 +84,14 @@ for (const [code,change] of [
   ["REQUIRED",b=>delete b.answers.amt_credit],
   ["REQUIRED",b=>delete b.answers.amt_goods_price],
   ["NUMBER",b=>b.answers.amt_credit="1"],
+  ["NUMBER",b=>b.answers.amt_credit={toString:null}],
   ["NUMBER",b=>b.answers.amt_credit=0],
   ["NUMBER",b=>b.answers.amt_credit=1000001],
   ["NUMBER",b=>b.answers.amt_income_total=1.123],
+  ["NUMBER",b=>b.answers.amt_credit=14000.5],
+  ["NUMBER",b=>b.answers.amt_income_total=10000000.01],
+  ["NUMBER",b=>b.answers.amt_income_total=0],
+  ["REQUIRED",b=>delete b.answers.amt_income_total],
   ["BOOLEAN",b=>b.answers.flag_own_car=1],
   ["OPTION",b=>b.answers.name_income_type="other"],
   ["FIELD",b=>b.answers.other=true],
@@ -133,9 +139,18 @@ assert.equal(post(sample()).error,"STORAGE");
 broken=false;
 loseAck=true;
 const retry=sample();
+retry.answers.amt_income_total=249000.01;
+retry.answers.amt_credit=320000;
+retry.answers.name_contract_type="cash";
+delete retry.answers.amt_goods_price;
 assert.equal(post(retry).error,"STORAGE");
 loseAck=false;
-assert.equal(post(retry).duplicate,true);
+const repeated=post(retry);
+assert.equal(repeated.duplicate,true);
+assert.notEqual(repeated.application_id,result.application_id);
+for (const field of ["amt_income_total","amt_credit"]) {
+  assert.equal(tabs[0].rows[3][tabs[0].rows[0].indexOf(field)],retry.answers[field]);
+}
 assert.equal(post(sample()).error,"LIMIT");
 assert.equal(tabs[0].rows.length,4);
 assert.equal(tabs[2].rows.length,4);
@@ -175,3 +190,47 @@ assert.equal(tabs[0].rows.length,6);
 assert.equal(JSON.stringify(tabs[0].rows.slice(0,-2)),history);
 ctx.disableSubmissions();
 console.log("PASS isolated migration guard, historical rows unchanged, new keys and blank cell; expected=5 actual=5");
+
+// Keep the test clock inside the release even after the real intake deadline.
+let clock = Date.parse("2026-12-20T12:00:00Z");
+ctx.Date = class extends Date {
+  constructor(...args) { super(...(args.length ? args : [clock])); }
+  static now() { return clock; }
+};
+const mined = (valid=true) => {
+  const req = sample();
+  do { req.idempotency_key=crypto.randomUUID(); }
+  while ((crypto.createHash("sha256").update(req.idempotency_key).digest()[0]===0)!==valid);
+  return req;
+};
+const approve = () => { state.approved_once="yes"; ctx.enablePublicDemo(); };
+assert.throws(()=>ctx.enablePublicDemo());
+privateFile=false;
+assert.throws(approve);
+privateFile=true;
+approve();
+const initial=tabs[0].rows.length;
+assert.equal(post(mined(false)).error,"BUSY");
+const firstPublic=mined();
+assert.equal(post(firstPublic).ok,true);
+assert.equal(post(mined()).ok,true);
+assert.equal(post(mined()).error,"LIMIT");
+assert.equal(post(firstPublic).duplicate,true);
+ctx.disableSubmissions();
+assert.equal(post(mined()).error,"CLOSED");
+approve();
+assert.equal(post(mined()).error,"LIMIT");
+assert.equal(tabs[0].rows.length,initial+2);
+for (let i=0;i<4;i++) {
+  clock+=86400000;
+  assert.equal(post(mined()).ok,true);
+  assert.equal(post(mined()).ok,true);
+}
+clock+=86400000;
+assert.equal(post(mined()).error,"LIMIT");
+clock=Date.parse("2027-01-01T00:00:00Z");
+assert.equal(post(mined()).ok,true);
+clock=Date.parse("2027-01-15T00:00:00Z");
+assert.equal(post(mined()).error,"CLOSED");
+assert.throws(approve);
+console.log("PASS public privacy, key work, quotas, replay, emergency stop and expiry");

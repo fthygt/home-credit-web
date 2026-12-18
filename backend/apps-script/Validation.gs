@@ -16,7 +16,7 @@ function parse_(e) {
   const allowed = ["web_version","backend_version","form_schema_version","data_contract_version","is_demo","idempotency_key","answers"];
   if (!object_(body) || Object.keys(body).some(k => !allowed.includes(k)) ||
       !object_(body.answers) || body.is_demo !== true ||
-      typeof body.idempotency_key !== "string" || !UUID.test(body.idempotency_key)) fail_("REQUEST");
+      typeof body.idempotency_key !== "string" || body.idempotency_key.length !== 36 || !UUID.test(body.idempotency_key)) fail_("REQUEST");
   const schema = schema_();
   if (body.web_version !== release_().web_version || body.backend_version !== release_().backend_version ||
       body.form_schema_version !== schema.form_schema_version ||
@@ -44,8 +44,9 @@ function parse_(e) {
     } else if (["checkbox","boolean"].includes(f.type)) {
       if (typeof value !== "boolean" || (required && f.type === "checkbox" && !value)) fail_("BOOLEAN");
     } else if (["number","decimal","range","integer"].includes(f.type)) {
+      if (!Number.isFinite(value)) fail_("NUMBER");
       const units = (value - (f.min || 0)) / (f.step || 1);
-      if (!Number.isFinite(value) || value < f.min || value > f.max ||
+      if (value < f.min || value > f.max ||
           (f.type === "integer" && !Number.isSafeInteger(value)) ||
           ((f.step || f.type === "range") && Math.abs(units - Math.round(units)) > 1e-7)) fail_("NUMBER");
     } else {

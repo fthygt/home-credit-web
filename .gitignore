@@ -87,3 +87,4 @@ quality-private/
 *token*.json
 .env*
 google-setup/
+!/docs/public-release.md

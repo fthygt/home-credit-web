@@ -91,6 +91,17 @@ async function submitDemo(schema, answers, mode = "demo") {
 }
 
 const retries = new Map();
+// A modest cost per new key. The server checks it before any spreadsheet access.
+async function publicKey() {
+  const encoder = new TextEncoder();
+  for (let i = 0; i < 8192; i++) {
+    const key = crypto.randomUUID();
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(key)));
+    if (hash[0] === 0) return key;
+  }
+  throw Error("BUSY");
+}
+
 async function submitApplication(schema, answers) {
   if (maintenance) throw Error("MAINTENANCE");
   if (!storedMode) return submitDemo(schema, answers, submission.mode);
@@ -103,7 +114,7 @@ async function submitApplication(schema, answers) {
     backend_version:release.backend_version, form_schema_version:schema.form_schema_version,
     data_contract_version:schema.data_contract_version};
   const fingerprint = JSON.stringify(body);
-  if (!retries.has(fingerprint)) retries.set(fingerprint, crypto.randomUUID());
+  if (!retries.has(fingerprint)) retries.set(fingerprint, await publicKey());
   body.idempotency_key = retries.get(fingerprint);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), submission.timeout);
