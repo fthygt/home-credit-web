@@ -27,6 +27,7 @@ function save_(request, publicWrite) {
     if (publicWrite) {
       const ceiling = Number(properties_().getProperty("row_ceiling"));
       if (!open_()) fail_("CLOSED");
+      if (publicMode_()) publicQuota_(rows, record[1]);
       if (!Number.isSafeInteger(ceiling) || rows.length >= ceiling) fail_("LIMIT");
     }
     const log = [Utilities.getUuid(),record[0],record[1],"append","stored",""];

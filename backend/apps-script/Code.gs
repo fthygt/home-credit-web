@@ -3,6 +3,8 @@ function doPost(e) {
   try {
     if (!open_()) fail_("CLOSED");
     const request = parse_(e);
+    if (publicMode_() && Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256, request.key, Utilities.Charset.UTF_8)[0] !== 0) fail_("BUSY");
     result = locked_(() => {
       if (!open_()) fail_("CLOSED");
       limit_();

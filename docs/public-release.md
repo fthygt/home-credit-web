@@ -1,0 +1,7 @@
+# Controlled public education release 0.5.0
+
+Keep intake closed during deployment. Use tests/package.py and the existing Update.html instructions. Keep the production spreadsheet restricted to its owner. Update the same deployment, verify the closed response and publish the matched live Pages build before enabling acceptance. No service keys, guest addresses or results belong in the browser.
+
+Only after operator readiness, set approved_once to yes and run enablePublicDemo in the Apps Script editor. Run verifyPipeline. The original short window is separate. Public mode accepts at most two new receipts per UTC day, ten per UTC month and twenty per launch, closing at 2027-01-15 00:00 UTC. The launch_baseline is preserved across shutdowns. Never edit it or delete rows. Stop immediately with disableSubmissions and verifyPipeline. Existing confirmed receipts remain eligible downstream.
+
+Each fresh browser key costs about 256 SHA-256 evaluations on average. The backend verifies it before reading the spreadsheet. This is a modest deterrent, not identity verification. The backend also limits valid attempts globally to six per minute and sixty per UTC day. Quotas can be exhausted by malicious clients. No promise of individual availability. The public data path has no read endpoint. Never publish a sheet or prediction URL. Use synthetic amounts only. Monitor remaining vendor capacity, warehouse admission and worker expiry before each renewal.

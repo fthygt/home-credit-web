@@ -18,6 +18,13 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
 if (storedMode) {
   const notice = "Yalnızca sentetik verileri kullanın. Onayladığınız örnek yanıtlar özel Google tablosuna kaydedilir.";
   document.querySelector("footer div").textContent = notice;
+  const form = document.querySelector("form");
+  if (form) {
+    const guard = document.createElement("p");
+    guard.lang = "en";
+    guard.textContent = "Educational demo only. Use fictional amounts. Do not enter real personal or financial information. Results go only to the demo operator.";
+    form.before(guard);
+  }
   const intro = document.querySelector(".hero small");
   if (intro) intro.textContent = notice;
   const faq = document.querySelector("#faq details:last-of-type");
@@ -53,6 +60,7 @@ if (receipt) {
         Number.isInteger(data.time) && Math.abs(Date.now() - (data.received ?? data.time)) < 60000) {
       document.querySelector("h1").textContent = stored ? "Sentetik başvuru kaydedildi" : "Demo tamamlandı";
       if (stored) document.querySelector(".result p").textContent =
+        "Your synthetic submission was received and will be processed in the background. This educational simulation does not make a credit decision. " +
         "Örnek yanıtlar özel Google tablosuna kaydedildi. Gerçek kredi başvurusu yapılmadı.";
       const code = document.createElement("strong");
       code.append(stored ? "Sentetik kayıt numarası" : "Demo takip numarası", document.createElement("br"), data.id);
