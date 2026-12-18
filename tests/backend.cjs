@@ -28,7 +28,8 @@ const ctx = vm.createContext({
   LockService:{getScriptLock:()=>({tryLock:()=>busy?false:(busy=true),releaseLock:()=>busy=false})},
   Sheets:{Spreadsheets:api},
   Drive:{Files:{list:()=>({})},Permissions:{list:()=>({permissions:privateFile?[{type:"user",role:"owner"}]:[]})}},
-  Utilities:{getUuid:crypto.randomUUID,newBlob:s=>({getBytes:()=>Buffer.from(s)})},
+  Utilities:{DigestAlgorithm:{SHA_256:"sha256"}, Charset:{UTF_8:"utf8"},
+    computeDigest:(alg,text)=>crypto.createHash(alg).update(text).digest(),getUuid:crypto.randomUUID,newBlob:s=>({getBytes:()=>Buffer.from(s)})},
   ContentService:{createTextOutput:text=>({setMimeType:()=>JSON.parse(text)}),MimeType:{JSON:1}}
 });
 vm.runInContext(fs.readFileSync("google-setup/Code.gs","utf8"),ctx);
@@ -189,3 +190,47 @@ assert.equal(tabs[0].rows.length,6);
 assert.equal(JSON.stringify(tabs[0].rows.slice(0,-2)),history);
 ctx.disableSubmissions();
 console.log("PASS isolated migration guard, historical rows unchanged, new keys and blank cell; expected=5 actual=5");
+
+// Keep the test clock inside the release even after the real intake deadline.
+let clock = Date.parse("2026-12-20T12:00:00Z");
+ctx.Date = class extends Date {
+  constructor(...args) { super(...(args.length ? args : [clock])); }
+  static now() { return clock; }
+};
+const mined = (valid=true) => {
+  const req = sample();
+  do { req.idempotency_key=crypto.randomUUID(); }
+  while ((crypto.createHash("sha256").update(req.idempotency_key).digest()[0]===0)!==valid);
+  return req;
+};
+const approve = () => { state.approved_once="yes"; ctx.enablePublicDemo(); };
+assert.throws(()=>ctx.enablePublicDemo());
+privateFile=false;
+assert.throws(approve);
+privateFile=true;
+approve();
+const initial=tabs[0].rows.length;
+assert.equal(post(mined(false)).error,"BUSY");
+const firstPublic=mined();
+assert.equal(post(firstPublic).ok,true);
+assert.equal(post(mined()).ok,true);
+assert.equal(post(mined()).error,"LIMIT");
+assert.equal(post(firstPublic).duplicate,true);
+ctx.disableSubmissions();
+assert.equal(post(mined()).error,"CLOSED");
+approve();
+assert.equal(post(mined()).error,"LIMIT");
+assert.equal(tabs[0].rows.length,initial+2);
+for (let i=0;i<4;i++) {
+  clock+=86400000;
+  assert.equal(post(mined()).ok,true);
+  assert.equal(post(mined()).ok,true);
+}
+clock+=86400000;
+assert.equal(post(mined()).error,"LIMIT");
+clock=Date.parse("2027-01-01T00:00:00Z");
+assert.equal(post(mined()).ok,true);
+clock=Date.parse("2027-01-15T00:00:00Z");
+assert.equal(post(mined()).error,"CLOSED");
+assert.throws(approve);
+console.log("PASS public privacy, key work, quotas, replay, emergency stop and expiry");
