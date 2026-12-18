@@ -34,6 +34,12 @@ const ctx = vm.createContext({
 });
 vm.runInContext(fs.readFileSync("google-setup/Code.gs","utf8"),ctx);
 assert.deepEqual(JSON.parse(JSON.stringify(ctx.schema_())),schema);
+// Keep the test clock inside the release even after the real intake deadline.
+let clock = Date.parse("2026-12-18T12:00:00Z");
+ctx.Date = class extends Date {
+  constructor(...args) { super(...(args.length ? args : [clock])); }
+  static now() { return clock; }
+};
 ctx.setupPipeline();
 ctx.verifyPipeline();
 const mapping = fs.readFileSync("docs/integration-data-contract.md","utf8")
@@ -191,12 +197,7 @@ assert.equal(JSON.stringify(tabs[0].rows.slice(0,-2)),history);
 ctx.disableSubmissions();
 console.log("PASS isolated migration guard, historical rows unchanged, new keys and blank cell; expected=5 actual=5");
 
-// Keep the test clock inside the release even after the real intake deadline.
-let clock = Date.parse("2026-12-20T12:00:00Z");
-ctx.Date = class extends Date {
-  constructor(...args) { super(...(args.length ? args : [clock])); }
-  static now() { return clock; }
-};
+clock = Date.parse("2026-12-20T12:00:00Z");
 const mined = (valid=true) => {
   const req = sample();
   do { req.idempotency_key=crypto.randomUUID(); }
@@ -230,7 +231,19 @@ clock+=86400000;
 assert.equal(post(mined()).error,"LIMIT");
 clock=Date.parse("2027-01-01T00:00:00Z");
 assert.equal(post(mined()).ok,true);
-clock=Date.parse("2027-01-15T00:00:00Z");
+// A deployment update must cut off even a previously enabled longer window.
+state.until_ms=String(Date.parse("2027-01-15T00:00:00Z"));
+clock=Date.parse("2027-01-07T23:59:59.999Z");
+assert.equal(ctx.open_(),true);
+const beforeCutoff = JSON.stringify(tabs[0].rows);
+clock+=1;
+assert.equal(ctx.open_(),false);
+assert.equal(post(mined()).error,"CLOSED");
+assert.equal(JSON.stringify(tabs[0].rows),beforeCutoff);
+state.public_demo="no";
+state.approved_once="yes";
+assert.equal(ctx.open_(),false);
+assert.throws(()=>ctx.enableApprovedWindow(),e=>e.publicCode==="CLOSED");
 assert.equal(post(mined()).error,"CLOSED");
 assert.throws(approve);
 console.log("PASS public privacy, key work, quotas, replay, emergency stop and expiry");

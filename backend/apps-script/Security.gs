@@ -24,8 +24,8 @@ function returnToDemo() {
   properties_().setProperty("maintenance","false");
 }
 
-// Fixed release horizon leaves over 48 hours for delayed receipts to drain.
-const PUBLIC_END = Date.parse("2027-01-15T00:00:00Z");
+// Leave nearly three days before the reported January 11 Zapier trial boundary.
+const PUBLIC_END = Date.parse("2027-01-08T00:00:00Z");
 const PUBLIC_DAILY = 2;
 const PUBLIC_MONTHLY = 10;
 
@@ -61,7 +61,7 @@ function publicQuota_(rows, instant) {
 
 function open_() {
   const p = properties_();
-  return (!publicMode_() || Date.now() < PUBLIC_END) && p.getProperty("maintenance") !== "true" &&
+  return Date.now() < PUBLIC_END && p.getProperty("maintenance") !== "true" &&
     p.getProperty("window_version") === release_().backend_version &&
     p.getProperty("submission_enabled") === "true" &&
     Number(p.getProperty("until_ms")) > Date.now();
@@ -93,6 +93,7 @@ function enableApprovedWindow() {
     const p = properties_();
     if (open_() || p.getProperty("maintenance") === "true") fail_("CLOSE_FIRST");
     if (p.getProperty("approved_once") !== "yes") fail_("APPROVAL");
+    if (Date.now() >= PUBLIC_END) fail_("CLOSED");
     const minutes = Number(p.getProperty("presentation_minutes"));
     const max = Number(p.getProperty("presentation_max"));
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 60 ||
@@ -101,7 +102,7 @@ function enableApprovedWindow() {
     if (!id) fail_("MISSING_SHEET");
     checkPrivate_(id);
     const start = readRows_(id).length;
-    p.setProperties({until_ms:String(Date.now()+minutes*60000), submission_enabled:"true",
+    p.setProperties({until_ms:String(Math.min(PUBLIC_END, Date.now()+minutes*60000)), submission_enabled:"true",
       row_ceiling:String(start+max), window_version:release_().backend_version, approved_once:"no",public_demo:"no"});
   });
 }
